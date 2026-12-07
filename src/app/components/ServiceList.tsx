@@ -226,11 +226,6 @@ function ServiceRow({
             ) : (
               <TertiaryButton to={lp("/kontakt")}>{t.ask}</TertiaryButton>
             )}
-            {service.caseStudy && (
-              <TertiaryButton to={lp(`/projekte/${service.caseStudy.slug}`)}>
-                {service.caseStudy.label}
-              </TertiaryButton>
-            )}
           </motion.div>
         </motion.div>
       </motion.div>
