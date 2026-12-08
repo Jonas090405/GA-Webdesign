@@ -63,7 +63,7 @@ const FAQS: { de: FAQ[]; en: FAQ[] } = {
   },
   {
     q: "Werde ich mit meiner Webseite bei Google gefunden?",
-    a: "Dafür legen wir die Grundlage: Jede Webseite bekommt von uns eine saubere technische SEO-Optimierung – mit passenden Seitentiteln und Beschreibungen, strukturierten Daten, einer Sitemap und schnellen Ladezeiten. Eine Platz-1-Garantie kann seriös niemand geben, denn das Ranking hängt auch von deinen Inhalten und deiner Konkurrenz ab. Aber wir sorgen dafür, dass Google deine Seite gut versteht und gerne anzeigt. Und wenn du darüber hinaus schneller sichtbar werden willst, übernehmen wir auf Wunsch auch SEA (Search Engine Advertising) – also bezahlte Anzeigen, z. B. bei Google Ads.",
+    a: "Dafür legen wir die Grundlage: Jede Webseite bekommt von uns eine saubere technische SEO-Optimierung – mit passenden Seitentiteln und Beschreibungen, strukturierten Daten, einer Sitemap und schnellen Ladezeiten. Eine Platz-1-Garantie kann seriös niemand geben, denn das Ranking hängt auch von deinen Inhalten und deiner Konkurrenz ab. Aber wir sorgen dafür, dass Google deine Seite gut versteht und gerne anzeigt. Und wenn du darüber hinaus schneller sichtbar werden willst, übernehmen wir auf Wunsch auch SEA (Search Engine Advertising) – also bezahlte Anzeigen, z. B. bei Google oder in ChatGPT.",
   },
   {
     q: "Werde ich auch in ChatGPT & Co. gefunden?",
@@ -129,7 +129,7 @@ const FAQS: { de: FAQ[]; en: FAQ[] } = {
     },
     {
       q: "Will people find my website on Google?",
-      a: "We lay the groundwork: every website we build gets clean technical SEO – with the right page titles and descriptions, structured data, a sitemap and fast load times. Nobody can honestly guarantee a #1 ranking, because rankings also depend on your content and your competition. But we make sure Google understands your site and is happy to show it. And if you want to get visible faster, we can also handle SEA (search engine advertising) for you – that is, paid ads, e.g. on Google Ads.",
+      a: "We lay the groundwork: every website we build gets clean technical SEO – with the right page titles and descriptions, structured data, a sitemap and fast load times. Nobody can honestly guarantee a #1 ranking, because rankings also depend on your content and your competition. But we make sure Google understands your site and is happy to show it. And if you want to get visible faster, we can also handle SEA (search engine advertising) for you – that is, paid ads, e.g. on Google or in ChatGPT.",
     },
     {
       q: "Will ChatGPT and others find me too?",

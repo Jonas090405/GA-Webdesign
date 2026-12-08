@@ -19,6 +19,8 @@ import languagesImg from "../imports/services/languages.svg";
 import portalsImg from "../imports/services/portals.svg";
 import emailImg from "../imports/services/email.svg";
 import maintenanceImg from "../imports/services/maintenance.svg";
+import contentImg from "../imports/services/content.webp";
+import socialImg from "../imports/services/social.webp";
 
 export type ServiceId =
   | "webdesign"
@@ -30,6 +32,8 @@ export type ServiceId =
   | "analytics"
   | "corporate-design"
   | "foto-video"
+  | "content-creation"
+  | "social-media"
   | "cms"
   | "shop-buchung"
   | "mehrsprachigkeit"
@@ -38,8 +42,8 @@ export type ServiceId =
   | "wartung";
 
 /**
- * Alle Bilder sind echt transparent. Die drei Webseiten-Bilder sind aus den
- * Kachel-Postern auf Schwarz freigestellt (Helligkeit → Alpha): mit
+ * Alle Bilder sind echt transparent. Die drei Webseiten-Bilder und die beiden
+ * Social-Media-Bilder sind auf Schwarz generiert und freigestellt (Helligkeit → Alpha): mit
  * mix-blend-mode: screen blitzte der schwarze Grund auf, solange FadeIn
  * die Liste als eigene Ebene animiert.
  */
@@ -53,6 +57,8 @@ export const MEDIA: Record<ServiceId, { src: string }> = {
   analytics: { src: analyticsImg },
   "corporate-design": { src: corporateImg },
   "foto-video": { src: mediaImg },
+  "content-creation": { src: contentImg },
+  "social-media": { src: socialImg },
   cms: { src: cmsImg },
   "shop-buchung": { src: shopImg },
   mehrsprachigkeit: { src: languagesImg },
@@ -194,13 +200,14 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
         },
         {
           id: "sea",
-          title: "SEA (Google Ads)",
-          lead: "Sofort oben in den Suchergebnissen.",
-          body: "Mit bezahlten Anzeigen erscheinst du bei Google ganz oben, auch wenn deine Seite noch neu ist. Wir richten deine Kampagnen ein, legen Suchbegriffe und Budget mit dir fest und behalten die Kosten im Blick.",
+          title: "SEA (Google & ChatGPT Ads)",
+          lead: "Sofort sichtbar, bei Google und in ChatGPT.",
+          body: "Mit bezahlten Anzeigen erscheinst du bei Google ganz oben, auch wenn deine Seite noch neu ist. Inzwischen geht das auch in ChatGPT: Passt eine Frage zu deinem Angebot, kann deine Anzeige direkt unter der Antwort erscheinen. Wir richten deine Kampagnen ein, legen Suchbegriffe, Themen und Budget mit dir fest und behalten die Kosten im Blick.",
           lists: [
             {
               points: [
                 "Einrichtung deiner Kampagnen in Google Ads",
+                "Anzeigen in ChatGPT, passend zu den Fragen deiner Kunden",
                 "Suchbegriffe und Anzeigentexte für deine Region",
                 "Eine Zielseite, die zur Anzeige passt",
                 "Laufende Optimierung von Budget und Anzeigen",
@@ -228,7 +235,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
     {
       id: "marke-inhalte",
       title: "Marke & Inhalte.",
-      lead: "Ein Auftritt, den deine Kunden wiedererkennen.",
+      lead: "Ein Auftritt, den deine Kunden wiedererkennen, auf der Webseite und auf Social Media.",
       items: [
         {
           id: "corporate-design",
@@ -257,6 +264,39 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Fotos von Team, Räumen und deiner Arbeit",
                 "Imagefilme und kurze Clips für Social Media",
                 "Komplette Organisation mit unseren Partnern",
+              ],
+            },
+          ],
+        },
+        {
+          id: "content-creation",
+          title: "Content Creation für Social Media",
+          lead: "Inhalte, die im Feed auffallen und nach dir aussehen.",
+          body: "Wir erstellen die Inhalte für deine Kanäle: Beiträge, Stories, kurze Videos und die Texte dazu. Alles im Look deiner Marke und im passenden Format für jede Plattform. Fotos und Clips nehmen wir bei dir vor Ort auf oder arbeiten mit Material, das du schon hast.",
+          lists: [
+            {
+              points: [
+                "Beiträge, Karussells und Stories im Design deiner Marke",
+                "Kurze Videos für Reels und TikTok, mit Schnitt und Untertiteln",
+                "Bildunterschriften und Hashtags, die nach dir klingen",
+                "Vorlagen, mit denen du auch selbst posten kannst",
+              ],
+            },
+          ],
+        },
+        {
+          id: "social-media",
+          title: "Social-Media-Betreuung",
+          lead: "Regelmäßig präsent, ohne dass du daran denken musst.",
+          body: "Wir kümmern uns um deine Profile auf Instagram, Facebook, TikTok oder LinkedIn. Gemeinsam legen wir fest, was du zeigen willst und wie oft gepostet wird. Danach planen und veröffentlichen wir deine Beiträge, behalten Kommentare und Nachrichten im Blick und zeigen dir regelmäßig, was gut ankommt.",
+          lists: [
+            {
+              points: [
+                "Profile einrichten und vollständig ausfüllen",
+                "Redaktionsplan, den du vorab freigibst",
+                "Beiträge planen und veröffentlichen",
+                "Kommentare und Nachrichten im Blick behalten",
+                "Monatliche Auswertung, verständlich aufbereitet",
               ],
             },
           ],
@@ -488,13 +528,14 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
         },
         {
           id: "sea",
-          title: "SEA (Google Ads)",
-          lead: "Straight to the top of the search results.",
-          body: "With paid ads, you appear at the very top of Google, even while your site is still new. We set up your campaigns, agree on search terms and budget with you and keep an eye on costs.",
+          title: "SEA (Google & ChatGPT ads)",
+          lead: "Visible right away, on Google and in ChatGPT.",
+          body: "With paid ads, you appear at the very top of Google, even while your site is still new. You can now do the same in ChatGPT: when a question matches what you offer, your ad can appear right below the answer. We set up your campaigns, agree on search terms, topics and budget with you and keep an eye on costs.",
           lists: [
             {
               points: [
                 "Campaign setup in Google Ads",
+                "Ads in ChatGPT that match your customers' questions",
                 "Search terms and ad copy for your area",
                 "A landing page that matches the ad",
                 "Ongoing optimization of budget and ads",
@@ -522,7 +563,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
     {
       id: "marke-inhalte",
       title: "Brand & content.",
-      lead: "A look your customers recognize.",
+      lead: "A look your customers recognize, on your website and on social media.",
       items: [
         {
           id: "corporate-design",
@@ -551,6 +592,39 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Photos of your team, premises and work",
                 "Brand films and short clips for social media",
                 "Full coordination with our partners",
+              ],
+            },
+          ],
+        },
+        {
+          id: "content-creation",
+          title: "Social media content creation",
+          lead: "Content that stands out in the feed and looks like you.",
+          body: "We create the content for your channels: posts, stories, short videos and the copy that goes with them. Everything in your brand's look and in the right format for each platform. We shoot photos and clips on site at your business or work with material you already have.",
+          lists: [
+            {
+              points: [
+                "Posts, carousels and stories in your brand's design",
+                "Short videos for Reels and TikTok, edited and subtitled",
+                "Captions and hashtags that sound like you",
+                "Templates so you can post on your own too",
+              ],
+            },
+          ],
+        },
+        {
+          id: "social-media",
+          title: "Social media management",
+          lead: "Show up regularly without having to think about it.",
+          body: "We look after your profiles on Instagram, Facebook, TikTok or LinkedIn. Together we decide what you want to show and how often to post. Then we plan and publish your posts, keep an eye on comments and messages and regularly show you what's working.",
+          lists: [
+            {
+              points: [
+                "Profiles set up and fully filled in",
+                "A content plan you approve in advance",
+                "Posts planned and published",
+                "Comments and messages kept in view",
+                "A monthly report that's easy to follow",
               ],
             },
           ],
