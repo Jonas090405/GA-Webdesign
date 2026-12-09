@@ -19,6 +19,7 @@ import languagesImg from "../imports/services/languages.svg";
 import portalsImg from "../imports/services/portals.svg";
 import emailImg from "../imports/services/email.svg";
 import maintenanceImg from "../imports/services/maintenance.svg";
+import aiImg from "../imports/services/ai.webp";
 import contentImg from "../imports/services/content.webp";
 import socialImg from "../imports/services/social.webp";
 
@@ -38,12 +39,13 @@ export type ServiceId =
   | "shop-buchung"
   | "mehrsprachigkeit"
   | "portale"
+  | "ki-integration"
   | "email"
   | "wartung";
 
 /**
- * Alle Bilder sind echt transparent. Die drei Webseiten-Bilder und die beiden
- * Social-Media-Bilder sind auf Schwarz generiert und freigestellt (Helligkeit → Alpha): mit
+ * Alle Bilder sind echt transparent. Die drei Webseiten-Bilder, die beiden
+ * Social-Media-Bilder und das KI-Bild sind auf Schwarz generiert und freigestellt (Helligkeit → Alpha): mit
  * mix-blend-mode: screen blitzte der schwarze Grund auf, solange FadeIn
  * die Liste als eigene Ebene animiert.
  */
@@ -63,6 +65,7 @@ export const MEDIA: Record<ServiceId, { src: string }> = {
   "shop-buchung": { src: shopImg },
   mehrsprachigkeit: { src: languagesImg },
   portale: { src: portalsImg },
+  "ki-integration": { src: aiImg },
   email: { src: emailImg },
   wartung: { src: maintenanceImg },
 };
@@ -365,6 +368,23 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Buchungsportal, z. B. für Termine, Räume oder Kurse",
                 "E-Learning-Portal mit Kursen, Lektionen und Lernfortschritt",
                 "Admin-Panel für deine Inhalte und Daten",
+              ],
+            },
+          ],
+        },
+        {
+          id: "ki-integration",
+          title: "KI-Integration",
+          lead: "Ein Assistent, der dein Angebot kennt und rund um die Uhr antwortet.",
+          body: "Wir setzen künstliche Intelligenz dort ein, wo sie dir Arbeit abnimmt: als Chatbot auf deiner Webseite, als Telefonassistent, der Anrufe annimmt, oder direkt in deinem Portal. Die KI arbeitet mit deinen eigenen Inhalten wie Produkten, Preisen und Öffnungszeiten und gibt an dich weiter, sobald ein Mensch gefragt ist.",
+          lists: [
+            {
+              points: [
+                "Chatbot auf deiner Webseite, der Fragen zu deinem Angebot beantwortet",
+                "Telefonassistent, der Anrufe annimmt, Termine vereinbart und Anliegen notiert",
+                "Angebunden an deine Produkte, deinen Shop oder dein Buchungssystem",
+                "Übergabe an dich, wenn ein Mensch übernehmen soll",
+                "Datenschutz von Anfang an mitgedacht",
               ],
             },
           ],
@@ -693,6 +713,23 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Booking portal, e.g. for appointments, rooms or classes",
                 "E-learning portal with courses, lessons and progress tracking",
                 "Admin panel for your content and data",
+              ],
+            },
+          ],
+        },
+        {
+          id: "ki-integration",
+          title: "AI integration",
+          lead: "An assistant that knows what you offer and answers around the clock.",
+          body: "We put artificial intelligence to work where it saves you time: as a chatbot on your website, as a phone assistant that takes your calls, or right inside your portal. The AI works with your own content, such as your products, prices and opening hours, and hands over to you as soon as a person is needed.",
+          lists: [
+            {
+              points: [
+                "A chatbot on your website that answers questions about what you offer",
+                "A phone assistant that takes calls, books appointments and notes requests",
+                "Connected to your products, your shop or your booking system",
+                "Handover to you when a person should take over",
+                "Privacy built in from the start",
               ],
             },
           ],

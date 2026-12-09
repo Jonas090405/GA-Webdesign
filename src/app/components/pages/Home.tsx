@@ -282,7 +282,7 @@ const SERVICES: { de: Service[]; en: Service[] } = {
 };
 
 /** Leistungen, die nicht im Grid stehen (Reihenfolge = Relevanz). */
-const MORE_SERVICES: ServiceId[] = ["geo", "sea", "analytics", "mehrsprachigkeit", "portale", "email", "foto-video", "content-creation", "social-media"];
+const MORE_SERVICES: ServiceId[] = ["geo", "sea", "ki-integration", "analytics", "mehrsprachigkeit", "portale", "email", "foto-video", "content-creation", "social-media"];
 
 function Services() {
   const t = useCopy(COPY);

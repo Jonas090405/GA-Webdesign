@@ -999,7 +999,7 @@ function PreiseSection({ contactTo }: { contactTo: string }) {
 const PAGE_COPY = {
   de: {
     metaTitle: "Leistungen – Webdesign, SEO & GEO aus dem Schwarzwald | G&A Webdesign",
-    metaDescription: "Individuelle Webseiten mit Astro oder Next.js, dazu SEO, GEO für ChatGPT & KI-Suche, Google & ChatGPT Ads, Corporate Design, Social Media, CMS, Hosting und Wartung. Alles aus einer Hand.",
+    metaDescription: "Individuelle Webseiten mit Astro oder Next.js, dazu SEO, GEO für ChatGPT & KI-Suche, Google & ChatGPT Ads, Corporate Design, Social Media, KI-Chatbots, CMS, Hosting und Wartung. Alles aus einer Hand.",
     h1Accent: "Deine Webseite",
     h1Rest: "– fertig, ohne Stress.",
     intro: "Du bekommst alles aus einer Hand: von der Gestaltung über die Technik bis dahin, dass dich deine Kunden bei Google und in KI-Suchen finden. Öffne eine Leistung, um zu sehen, was genau dahintersteckt.",
@@ -1014,7 +1014,7 @@ const PAGE_COPY = {
   },
   en: {
     metaTitle: "Services – Web Design, SEO & GEO from the Black Forest | G&A Webdesign",
-    metaDescription: "Custom websites built with Astro or Next.js, plus SEO, GEO for ChatGPT & AI search, Google & ChatGPT ads, corporate design, social media, CMS, hosting and maintenance. All from one team.",
+    metaDescription: "Custom websites built with Astro or Next.js, plus SEO, GEO for ChatGPT & AI search, Google & ChatGPT ads, corporate design, social media, AI chatbots, CMS, hosting and maintenance. All from one team.",
     h1Accent: "Your website",
     h1Rest: "– done, without the stress.",
     intro: "You get everything from one team: from design and development to making sure customers find you on Google and in AI search. Open a service to see exactly what's involved.",
