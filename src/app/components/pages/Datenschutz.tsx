@@ -309,19 +309,22 @@ export function Datenschutz() {
         <FadeIn delay={0.23}>
           <Card>
             <div className="text-brand text-[12px] tracking-[0.25em] mb-4">
-              7. Kontaktformular – EmailJS
+              7. Kontaktformular – Resend
             </div>
             <p className="text-ink-200 text-[14px] leading-relaxed">
               Für den Versand der Formularnachrichten nutzen wir den Dienst{" "}
-              <strong className="text-ink-100">EmailJS</strong> (EmailJS Ltd.,
-              Vereinigtes Königreich). Dabei werden die von dir eingegebenen
-              Daten an die Server von EmailJS übertragen und von dort als E-Mail
-              an uns sowie als Eingangsbestätigung an dich zugestellt. EmailJS
-              verarbeitet die Daten ausschließlich zur Übermittlung. Für das
-              Vereinigte Königreich besteht ein Angemessenheitsbeschluss der
-              EU-Kommission (Art. 45 DSGVO). Weitere Informationen:{" "}
-              <ExtLink href="https://www.emailjs.com/legal/privacy-policy/">
-                Datenschutzerklärung von EmailJS
+              <strong className="text-ink-100">Resend</strong> (Plus Five Five,
+              Inc., San Francisco, USA). Die von dir eingegebenen Daten werden
+              über unseren Server bei Vercel an Resend übertragen und von dort
+              als E-Mail an uns sowie als Eingangsbestätigung an dich
+              zugestellt. Der Versand läuft über Server in der EU (Irland).
+              Resend verarbeitet die Daten ausschließlich zur Übermittlung und
+              in unserem Auftrag; mit Resend besteht ein Vertrag zur
+              Auftragsverarbeitung nach Art. 28 DSGVO. Soweit dabei Daten in die
+              USA übermittelt werden, geschieht das auf Grundlage der
+              EU-Standardvertragsklauseln. Weitere Informationen:{" "}
+              <ExtLink href="https://resend.com/legal/privacy-policy">
+                Datenschutzerklärung von Resend
               </ExtLink>
               . Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.
             </p>

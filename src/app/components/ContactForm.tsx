@@ -2,17 +2,10 @@ import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { PrimaryButton } from "./Button";
 import { CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
-import emailjs from "@emailjs/browser";
 import { useCopy, useLang } from "../../i18n";
 
-// ─── EmailJS-Konfiguration ────────────────────────────────────────────────────
-// IDs kommen aus .env (nie in Git pushen!):
-//   VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-const EMAILJS_AUTOREPLY_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID as string;
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
-// Empfänger direkt im EmailJS-Template-Dashboard einstellen (To Email-Feld)
+// Versand läuft serverseitig über /api/contact (Vercel Function + Resend),
+// siehe api/contact.ts. Im Browser liegen keine Schlüssel.
 
 export const BERKANT_EMAIL = "Berkant@ga-webdesign.de";
 export const BERKANT_PHONE = "+49 176 3464 9177";
@@ -295,34 +288,23 @@ export function ContactForm({ subject }: { subject: string }) {
 
     setStatus("loading");
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone.trim() || "–",
-          subject,
-          message: formData.message,
-          language: lang,
-        },
-        EMAILJS_PUBLIC_KEY,
-      );
-      // Eingangsbestätigung an Absender (best-effort, kein Fehler bei Misserfolg)
-      emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_AUTOREPLY_TEMPLATE_ID,
-        {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           message: formData.message,
+          subject,
           language: lang,
-        },
-        EMAILJS_PUBLIC_KEY,
-      ).catch(() => {});
+          website: honeypot,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
     } catch (err) {
-      console.warn("EmailJS-Fehler:", err);
+      console.warn("Kontaktformular-Fehler:", err);
       setStatus("error");
     }
   }
