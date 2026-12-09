@@ -110,59 +110,161 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     return i;
   }
 
-  // Funklicht: feine Linie, die unter der Headline entlangläuft und in einem Knoten endet.
+  // Lichtlinie wie unter den Menüpunkten der Website: hell am Anfang, läuft nach
+  // rechts aus, wird von links nach rechts aufgedeckt. Kein Knoten am Ende.
   function lightLine(ctx, x, y, len, p) {
     if (p <= 0) return;
-    const end = x + len * p;
-    const g = ctx.createLinearGradient(x, 0, end, 0);
-    g.addColorStop(0, "rgba(77,190,243,0)");
-    g.addColorStop(0.35, "rgba(77,190,243,0.55)");
-    g.addColorStop(1, BLUE400);
+    const g = ctx.createLinearGradient(x, 0, x + len, 0);
+    g.addColorStop(0, BLUE400);
+    g.addColorStop(0.55, "rgba(77,190,243,0.35)");
+    g.addColorStop(1, "rgba(77,190,243,0)");
     ctx.save();
-    ctx.strokeStyle = g;
-    ctx.lineWidth = 3;
-    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(end, y);
-    ctx.stroke();
-    const r = ctx.createRadialGradient(end, y, 0, end, y, 22);
-    r.addColorStop(0, "rgba(77,190,243,0.55)");
-    r.addColorStop(1, "rgba(77,190,243,0)");
-    ctx.fillStyle = r;
-    ctx.beginPath(); ctx.arc(end, y, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#E6F6FE";
-    ctx.beginPath(); ctx.arc(end, y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.rect(x - 2, y - 4, len * p + 2, 8);
+    ctx.clip();
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y - 1.5, len, 3);
     ctx.restore();
   }
 
-  function wordmark(ctx, x, y, size, alpha) {
+  function wordmark(ctx, x, y, size, alpha, color) {
     if (alpha <= 0) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.font = `500 ${size}px Bricolage`;
     ctx.letterSpacing = `${-0.01 * size}px`;
-    ctx.fillStyle = BLUE400;
+    ctx.fillStyle = color;
     ctx.textBaseline = "middle";
     ctx.fillText("G&A Webdesign", x, y);
     ctx.restore();
   }
 
-  function header({ W, H, crop, lines, size, lineLen }) {
+  // Briefmarke: helles Papier mit Zähnung, tiefblauer Druck, Logo in Blau 400.
+  function makeStamp() {
+    const w = 128, h = 156, r = 5, step = 16;
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = INK100;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "destination-out";
+    const holes = (x0, y0, x1, y1) => {
+      const len = Math.hypot(x1 - x0, y1 - y0), n = Math.round(len / step);
+      for (let i = 0; i <= n; i++) {
+        ctx.beginPath();
+        ctx.arc(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+    holes(0, 0, w, 0); holes(0, h, w, h); holes(0, 0, 0, h); holes(w, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    const m = 13;
+    const g = ctx.createLinearGradient(0, m, 0, h - m);
+    g.addColorStop(0, "#0A3A52");
+    g.addColorStop(1, "#06212F");
+    ctx.fillStyle = g;
+    ctx.fillRect(m, m, w - 2 * m, h - 2 * m);
+    ctx.strokeStyle = "rgba(77,190,243,0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(m + 6, m + 6, w - 2 * m - 12, h - 2 * m - 12);
+    drawLogo(ctx, (w - 54) / 2, (h - 56) / 2, 56, BLUE400, 1);
+    return c;
+  }
+  const STAMP = makeStamp();
+
+  // Stempel: Doppelring mit Haken, daneben die Wellenlinien der Entwertung.
+  function postmark(ctx, cx, cy, t, t0) {
+    const ring = prog(t, t0, 0.55), check = prog(t, t0 + 0.3, 0.45), waves = prog(t, t0 + 0.15, 0.7);
+    if (ring <= 0) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.14);
+    ctx.strokeStyle = "rgba(77,190,243,0.92)";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 3;
+    for (const rr of [40, 32]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring);
+      ctx.stroke();
+    }
+    if (check > 0) {
+      const pts = [[-12, 1], [-3, 10], [14, -9]];
+      const seg1 = Math.hypot(9, 9), seg2 = Math.hypot(17, 19), L = seg1 + seg2;
+      ctx.setLineDash([L, L]);
+      ctx.lineDashOffset = L * (1 - check);
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(...pts[0]); ctx.lineTo(...pts[1]); ctx.lineTo(...pts[2]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    if (waves > 0) {
+      const x0 = -48, x1 = -170;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0 - (x0 - x1) * waves, -40, (x0 - x1) * waves + 2, 80);
+      ctx.clip();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "rgba(77,190,243,0.5)";
+      for (const oy of [-15, 0, 15]) {
+        ctx.beginPath();
+        for (let x = x0; x >= x1; x -= 2) {
+          const y = oy + Math.sin((x / 34) * Math.PI * 2) * 4.5;
+          x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // Marke landet wie aufgedrückt: kommt groß und unscharf, setzt mit Schatten auf.
+  function stampDrop(ctx, x, y, t, t0) {
+    const p = (t - t0) / 0.5;
+    if (p <= 0) return;
+    const e = ease(p);
+    const s = 1 + 0.45 * (1 - e);
+    const rot = (-16 + 10 * e) * (Math.PI / 180);
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, p * 2.5);
+    ctx.translate(x + STAMP.width / 2, y + STAMP.height / 2);
+    ctx.rotate(rot);
+    ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0,0,0,0.5)";
+    ctx.shadowOffsetY = 6 + 18 * (1 - e);
+    ctx.shadowBlur = 18 + 30 * (1 - e);
+    ctx.filter = `blur(${(1 - e) * 5}px)`;
+    ctx.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2);
+    ctx.restore();
+  }
+
+  function header({ W, H, crop, lines, size, stamp }) {
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const ctx = c.getContext("2d");
     const pad = 64;
     const nLines = lines.length;
     const baseY = H - pad - 44 - (nLines - 1) * size * 1.06;
+    ctx.font = `500 ${size}px Bricolage`;
+    ctx.letterSpacing = `${-0.02 * size}px`;
+    const lineLen = Math.max(...lines.map(l => ctx.measureText(l).width)) * 0.85;
+    ctx.letterSpacing = "0px";
     return {
       c,
       draw(t) {
         background(ctx, W, H, crop);
         drawLogo(ctx, pad, 52, 56, "#FFFFFF", prog(t, 0, 1.0));
-        wordmark(ctx, pad + 72, 52 + 28, 30, prog(t, 0.45, 0.6));
+        wordmark(ctx, pad + 72, 52 + 28, 30, prog(t, 0.45, 0.6), "#FFFFFF");
         const words = headline(ctx, lines, pad - 2, baseY, size, t, 0.55);
-        lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, 0.55 + words * 0.11, 0.9));
+        const lineStart = 0.55 + words * 0.11;
+        lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, lineStart, 0.9));
+        if (stamp) {
+          const sx = W - pad - STAMP.width, sy = 48;
+          stampDrop(ctx, sx, sy, t, lineStart + 0.25);
+          postmark(ctx, sx + 6, sy + 116, t, lineStart + 0.7);
+        }
       },
     };
   }
@@ -186,8 +288,21 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     palette.push([0, 0, 0]);
     const gif = GIFEncoder();
     let prev = null;
+    // Geordnetes Dithering (Bayer 4×4) gegen Stufen im Nebel. Es hängt nur von der
+    // Pixelposition ab, unveränderte Flächen bleiben also von Frame zu Frame gleich.
+    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const W = c.width;
+    const dither = f => {
+      const d = new Uint8ClampedArray(f);
+      for (let k = 0, px = 0; k < d.length; k += 4, px++) {
+        const x = px % W, y = (px / W) | 0;
+        const o = (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.47) * 10;
+        d[k] += o; d[k + 1] += o; d[k + 2] += o;
+      }
+      return d;
+    };
     frames.forEach((f, i) => {
-      const idx = applyPalette(f, palette.slice(0, T));
+      const idx = applyPalette(dither(f), palette.slice(0, T));
       const delay = i === n ? hold : Math.round(1000 / fps);
       if (prev) {
         const diff = new Uint8Array(idx.length);
@@ -207,9 +322,9 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
 
   const res = {};
   const replyCrop = [180, 60, 2400];
-  res["reply-de"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Deine Nachricht", "ist angekommen."], size: 80, lineLen: 260 }), { fps: 20, dur: 2.6, hold: 60000, repeat: -1 });
-  res["reply-en"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Your message", "has arrived."], size: 80, lineLen: 260 }), { fps: 20, dur: 2.5, hold: 60000, repeat: -1 });
-  res["anfrage"] = encodeGif(header({ W: 1200, H: 400, crop: [300, 520, 2400], lines: ["Neue Anfrage."], size: 76, lineLen: 220 }), { fps: 20, dur: 2.0, hold: 60000, repeat: -1 });
+  res["reply-de"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Deine Nachricht", "ist angekommen."], size: 80, stamp: true }), { fps: 16, dur: 3.3, hold: 60000, repeat: -1 });
+  res["reply-en"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Your message", "has arrived."], size: 80, stamp: true }), { fps: 16, dur: 3.2, hold: 60000, repeat: -1 });
+  res["anfrage"] = encodeGif(header({ W: 1200, H: 400, crop: [300, 520, 2400], lines: ["Neue Anfrage."], size: 76 }), { fps: 20, dur: 2.0, hold: 60000, repeat: -1 });
 
   // Porträt mit umlaufendem Lichtbogen (Endlosschleife, wie PortraitRing)
   {
@@ -246,7 +361,7 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     c.width = 400; c.height = 64;
     const ctx = c.getContext("2d");
     drawLogo(ctx, 4, 4, 56, BLUE400, 1);
-    wordmark(ctx, 72, 34, 30, 1);
+    wordmark(ctx, 72, 34, 30, 1, BLUE400);
     res["logo"] = { png: c.toDataURL("image/png").split(",")[1] };
   }
   return res;
