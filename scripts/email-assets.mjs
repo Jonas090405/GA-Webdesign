@@ -1,0 +1,261 @@
+// Erzeugt die Bilder der Kontaktformular-Mails (api/contact.ts) in public/email:
+//   reply-de/en.gif + .jpg  Kopf der Eingangsbestätigung (JPG = Standbild für Outlook/Windows)
+//   anfrage.gif + .jpg      Kopf der Mail an uns
+//   berkant.gif             Porträt mit umlaufendem Lichtbogen
+//   logo.png                Logo + Wortmarke für den Footer
+// Gezeichnet wird auf Canvas in Headless Chrome, kodiert mit gifenc.
+// Aufruf: node scripts/email-assets.mjs
+import fs from "node:fs";
+import path from "node:path";
+import puppeteer from "puppeteer";
+
+const project = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const out = path.join(project, "public/email");
+fs.mkdirSync(out, { recursive: true });
+
+const b64 = f => fs.readFileSync(f).toString("base64");
+let gifenc = fs.readFileSync(path.join(project, "node_modules/gifenc/dist/gifenc.esm.js"), "utf8");
+gifenc = gifenc.replace(/export\{([^}]*)\};?/, (_, list) =>
+  "window.gifenc={" + list.split(",").map(p => { const [a, b] = p.split(" as "); return `${b.trim()}:${a.trim()}`; }).join(",") + "};",
+);
+gifenc = gifenc.replace(/\/\/# sourceMappingURL=.*$/m, "");
+
+const font = b64(path.join(project, "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"));
+const hero = b64(path.join(project, "public/hero-schwarzwald.webp"));
+const portrait = b64(path.join(project, "public/team/berkant-agyar.webp"));
+
+const html = `<!doctype html><html><head><style>
+@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:200 800}
+body{margin:0;background:#0D1115}
+</style></head><body><script>${gifenc}</script></body></html>`;
+
+const browser = await puppeteer.launch({ headless: true });
+const page = await browser.newPage();
+await page.setContent(html, { waitUntil: "load" });
+await page.evaluate(() => document.fonts.load('500 40px Bricolage'));
+
+const jobs = await page.evaluate(async ({ hero, portrait }) => {
+  const { GIFEncoder, quantize, applyPalette } = window.gifenc;
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+  const heroImg = await load("data:image/webp;base64," + hero);
+  const portraitImg = await load("data:image/webp;base64," + portrait);
+
+  const LOGO = new Path2D("M43.926 70.4999L24.4631 60.5459L5.00066 50.5919L5.00066 28.0012L50.9316 5.00121M5.00066 28.0012L27.9657 39.2963L50.9316 50.5919L56.5653 47.768L62.1991 44.9441L73.4666 39.2963L96.0015 28.0012L72.8216 16.5312L62.3766 21.8362L51.9316 27.1412M98.8799 83.787L98.8719 67.5M5.00066 73.5L32.2135 87.75L59.4268 102L59.4309 96.9999L59.4242 92.0105L59.4176 87.0212L59.4176 65L98.872 45.2293L98.8719 67.5M59.4176 87.0212L98.8719 67.5");
+  const LOGO_LEN = 640; // Pfadlänge (großzügig), für das Zeichnen per Dash
+  const INK950 = "#0D1115", BLUE400 = "#4DBEF3", INK100 = "#D3E0E8";
+  const ease = t => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)); // expo out
+  const prog = (t, a, d) => ease((t - a) / d);
+
+  function drawLogo(ctx, x, y, h, color, p) {
+    const s = h / 107;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash([LOGO_LEN, LOGO_LEN]);
+    ctx.lineDashOffset = LOGO_LEN * (1 - p);
+    if (p > 0) ctx.stroke(LOGO);
+    ctx.restore();
+  }
+
+  function background(ctx, W, H, crop) {
+    const [sx, sy, sw] = crop;
+    const sh = sw * (H / W);
+    ctx.drawImage(heroImg, sx, sy, sw, sh, 0, 0, W, H);
+    ctx.fillStyle = "rgba(13,17,21,0.38)";
+    ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, H * 0.25, 0, H);
+    g.addColorStop(0, "rgba(13,17,21,0)");
+    g.addColorStop(0.62, "rgba(13,17,21,0.82)");
+    g.addColorStop(1, INK950);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    const top = ctx.createLinearGradient(0, 0, 0, 150);
+    top.addColorStop(0, "rgba(13,17,21,0.55)");
+    top.addColorStop(1, "rgba(13,17,21,0)");
+    ctx.fillStyle = top;
+    ctx.fillRect(0, 0, W, 150);
+  }
+
+  // Headline Wort für Wort: entsteht aus Unschärfe und steigt leicht auf.
+  function headline(ctx, lines, x, baseY, size, t, start) {
+    ctx.font = `500 ${size}px Bricolage`;
+    ctx.textBaseline = "alphabetic";
+    let i = 0;
+    const lh = size * 1.06;
+    lines.forEach((line, li) => {
+      let cx = x;
+      const words = line.split(" ");
+      words.forEach((w, wi) => {
+        const p = prog(t, start + i * 0.11, 0.7);
+        i++;
+        if (p > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p * 1.15);
+          ctx.filter = `blur(${(1 - p) * 10}px)`;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.letterSpacing = `${-0.02 * size}px`;
+          ctx.fillText(w, cx, baseY + li * lh + (1 - p) * 18);
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.letterSpacing = `${-0.02 * size}px`;
+        cx += ctx.measureText(w + " ").width;
+        ctx.restore();
+      });
+    });
+    return i;
+  }
+
+  // Funklicht: feine Linie, die unter der Headline entlangläuft und in einem Knoten endet.
+  function lightLine(ctx, x, y, len, p) {
+    if (p <= 0) return;
+    const end = x + len * p;
+    const g = ctx.createLinearGradient(x, 0, end, 0);
+    g.addColorStop(0, "rgba(77,190,243,0)");
+    g.addColorStop(0.35, "rgba(77,190,243,0.55)");
+    g.addColorStop(1, BLUE400);
+    ctx.save();
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(end, y);
+    ctx.stroke();
+    const r = ctx.createRadialGradient(end, y, 0, end, y, 22);
+    r.addColorStop(0, "rgba(77,190,243,0.55)");
+    r.addColorStop(1, "rgba(77,190,243,0)");
+    ctx.fillStyle = r;
+    ctx.beginPath(); ctx.arc(end, y, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#E6F6FE";
+    ctx.beginPath(); ctx.arc(end, y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function wordmark(ctx, x, y, size, alpha) {
+    if (alpha <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = `500 ${size}px Bricolage`;
+    ctx.letterSpacing = `${-0.01 * size}px`;
+    ctx.fillStyle = BLUE400;
+    ctx.textBaseline = "middle";
+    ctx.fillText("G&A Webdesign", x, y);
+    ctx.restore();
+  }
+
+  function header({ W, H, crop, lines, size, lineLen }) {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    const pad = 64;
+    const nLines = lines.length;
+    const baseY = H - pad - 44 - (nLines - 1) * size * 1.06;
+    return {
+      c,
+      draw(t) {
+        background(ctx, W, H, crop);
+        drawLogo(ctx, pad, 52, 56, "#FFFFFF", prog(t, 0, 1.0));
+        wordmark(ctx, pad + 72, 52 + 28, 30, prog(t, 0.45, 0.6));
+        const words = headline(ctx, lines, pad - 2, baseY, size, t, 0.55);
+        lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, 0.55 + words * 0.11, 0.9));
+      },
+    };
+  }
+
+  function encodeGif(scene, { fps, dur, hold, repeat }) {
+    const { c, draw } = scene;
+    const ctx = c.getContext("2d");
+    const n = Math.round(dur * fps);
+    const frames = [];
+    for (let i = 0; i <= n; i++) {
+      draw(i / fps);
+      frames.push(ctx.getImageData(0, 0, c.width, c.height).data.slice());
+    }
+    // Eine Palette für alle Frames, aus Anfang, Mitte und Ende
+    const sample = new Uint8ClampedArray(frames[0].length * 3);
+    sample.set(frames[0], 0);
+    sample.set(frames[Math.floor(n / 2)], frames[0].length);
+    sample.set(frames[n], frames[0].length * 2);
+    const palette = quantize(sample, 255);
+    const T = palette.length; // Index für "unverändert" (transparent)
+    palette.push([0, 0, 0]);
+    const gif = GIFEncoder();
+    let prev = null;
+    frames.forEach((f, i) => {
+      const idx = applyPalette(f, palette.slice(0, T));
+      const delay = i === n ? hold : Math.round(1000 / fps);
+      if (prev) {
+        const diff = new Uint8Array(idx.length);
+        for (let k = 0; k < idx.length; k++) diff[k] = idx[k] === prev[k] ? T : idx[k];
+        gif.writeFrame(diff, c.width, c.height, { palette, delay, transparent: true, transparentIndex: T, dispose: 1 });
+      } else {
+        gif.writeFrame(idx, c.width, c.height, { palette, delay, repeat, dispose: 1 });
+      }
+      prev = idx;
+    });
+    gif.finish();
+    const bytes = gif.bytes();
+    let s = ""; for (let k = 0; k < bytes.length; k++) s += String.fromCharCode(bytes[k]);
+    draw(dur);
+    return { gif: btoa(s), still: c.toDataURL("image/jpeg", 0.86).split(",")[1] };
+  }
+
+  const res = {};
+  const replyCrop = [180, 60, 2400];
+  res["reply-de"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Deine Nachricht", "ist angekommen."], size: 80, lineLen: 260 }), { fps: 20, dur: 2.6, hold: 60000, repeat: -1 });
+  res["reply-en"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Your message", "has arrived."], size: 80, lineLen: 260 }), { fps: 20, dur: 2.5, hold: 60000, repeat: -1 });
+  res["anfrage"] = encodeGif(header({ W: 1200, H: 400, crop: [300, 520, 2400], lines: ["Neue Anfrage."], size: 76, lineLen: 220 }), { fps: 20, dur: 2.0, hold: 60000, repeat: -1 });
+
+  // Porträt mit umlaufendem Lichtbogen (Endlosschleife, wie PortraitRing)
+  {
+    const S = 192, c = document.createElement("canvas");
+    c.width = S; c.height = S;
+    const ctx = c.getContext("2d");
+    const cx = S / 2, r = 64;
+    const draw = t => {
+      ctx.fillStyle = "#141E23";
+      ctx.fillRect(0, 0, S, S);
+      ctx.strokeStyle = "rgba(77,190,243,0.15)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cx, r * 1.12, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(77,190,243,0.08)";
+      ctx.beginPath(); ctx.arc(cx, cx, r * 1.05, 0, Math.PI * 2); ctx.stroke();
+      const a0 = (t / 4) * Math.PI * 2 - Math.PI / 2;
+      const g = ctx.createConicGradient(a0, cx, cx);
+      g.addColorStop(0, "rgba(77,190,243,0)");
+      g.addColorStop(80 / 360, "rgba(77,190,243,0.9)");
+      g.addColorStop(160 / 360, "rgba(77,190,243,0)");
+      g.addColorStop(1, "rgba(77,190,243,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cx, r * 1.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cx, r, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(portraitImg, 120, 20, 560, 560, cx - r, cx - r, r * 2, r * 2);
+      ctx.restore();
+    };
+    res["berkant"] = encodeGif({ c, draw }, { fps: 15, dur: 4 - 1 / 15, hold: Math.round(1000 / 15), repeat: 0 });
+  }
+
+  // Logo-Lockup für den Footer (transparent)
+  {
+    const c = document.createElement("canvas");
+    c.width = 400; c.height = 64;
+    const ctx = c.getContext("2d");
+    drawLogo(ctx, 4, 4, 56, BLUE400, 1);
+    wordmark(ctx, 72, 34, 30, 1);
+    res["logo"] = { png: c.toDataURL("image/png").split(",")[1] };
+  }
+  return res;
+}, { hero, portrait });
+
+for (const [name, r] of Object.entries(jobs)) {
+  if (r.gif) fs.writeFileSync(path.join(out, `${name}.gif`), Buffer.from(r.gif, "base64"));
+  if (r.still && name !== "berkant") fs.writeFileSync(path.join(out, `${name}.jpg`), Buffer.from(r.still, "base64"));
+  if (r.png) fs.writeFileSync(path.join(out, `${name}.png`), Buffer.from(r.png, "base64"));
+}
+await browser.close();
+for (const f of fs.readdirSync(out)) console.log(f, (fs.statSync(path.join(out, f)).size / 1024).toFixed(0) + " KB");
