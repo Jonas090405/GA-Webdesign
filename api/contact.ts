@@ -90,7 +90,7 @@ async function sendEmail(apiKey: string, email: Record<string, unknown>): Promis
 
 const ASSETS = `${SITE}/email`;
 // Nach neuem `node scripts/email-assets.mjs` hochzählen, sonst zeigen Gmail & Co. die alten Bilder aus dem Cache.
-const V = "?v=3";
+const V = "?v=4";
 const C = {
   ink950: "#0D1115",
   ink850: "#141E23",
