@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-09T18:51:17.380Z",
+        "reason": "Brand system: BRAND.md section 4 sets Inter as the body face (self-hosted @fontsource-variable/inter); the emails follow the site's typography"
+      }
+    ]
+  }
+}
