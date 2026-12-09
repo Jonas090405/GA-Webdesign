@@ -89,6 +89,8 @@ async function sendEmail(apiKey: string, email: Record<string, unknown>): Promis
 // Bilder neu erzeugen: node scripts/email-assets.mjs
 
 const ASSETS = `${SITE}/email`;
+// Nach neuem `node scripts/email-assets.mjs` hochzählen, sonst zeigen Gmail & Co. die alten Bilder aus dem Cache.
+const V = "?v=2";
 const C = {
   ink950: "#0D1115",
   ink850: "#141E23",
@@ -154,7 +156,7 @@ ${opts.body}
 
 function heroImage(name: string, height: number, alt: string): string {
   const img = (src: string) =>
-    `<img src="${ASSETS}/${src}" width="600" height="${height}" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;color:#FFFFFF;font-family:${FONT_HEAD};font-size:28px;font-weight:500;background:${C.ink950}">`;
+    `<img src="${ASSETS}/${src}${V}" width="600" height="${height}" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;color:#FFFFFF;font-family:${FONT_HEAD};font-size:28px;font-weight:500;background:${C.ink950}">`;
   return `<tr><td style="padding:0;line-height:0;font-size:0">
 <!--[if mso]>${img(`${name}.jpg`)}<![endif]-->
 <!--[if !mso]><!-->${img(`${name}.gif`)}<!--<![endif]-->
@@ -171,7 +173,7 @@ function button(href: string, label: string, primary: boolean): string {
 function footer(lines: string[]): string {
   return `<tr><td class="px" style="padding:40px 40px 48px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid ${C.line};padding-top:28px">
-<a href="${SITE}" style="text-decoration:none"><img src="${ASSETS}/logo.png" width="150" height="24" alt="G&amp;A Webdesign" style="display:block;border:0;height:24px;width:150px;color:${C.blue400};font-family:${FONT_HEAD};font-size:16px"></a>
+<a href="${SITE}" style="text-decoration:none"><img src="${ASSETS}/logo.png${V}" width="150" height="24" alt="G&amp;A Webdesign" style="display:block;border:0;height:24px;width:150px;color:${C.blue400};font-family:${FONT_HEAD};font-size:16px"></a>
 ${lines.map(l => `<p style="margin:14px 0 0;font-family:${FONT_BODY};font-size:12px;line-height:1.6;color:${C.ink400}">${l}</p>`).join("\n")}
 </td></tr></table>
 </td></tr>`;
@@ -335,7 +337,7 @@ ${t.body.map((line, i) => `<p class="rise d${i + 2}" style="margin:0 0 16px;${p1
 <tr><td style="padding:24px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="stack" width="96" valign="top" style="width:96px;padding:0">
-<img src="${ASSETS}/berkant.gif" width="96" height="96" alt="Berkant Agyar" style="display:block;width:96px;height:96px;border:0;border-radius:48px">
+<img src="${ASSETS}/berkant.gif${V}" width="96" height="96" alt="Berkant Agyar" style="display:block;width:96px;height:96px;border:0;border-radius:48px">
 </td>
 <td class="stack stack-gap" valign="middle" style="padding:0 0 0 20px">
 <p style="margin:0;font-family:${FONT_HEAD};font-size:21px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;color:#FFFFFF">Berkant Agyar</p>
