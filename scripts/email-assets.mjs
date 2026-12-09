@@ -23,6 +23,10 @@ gifenc = gifenc.replace(/\/\/# sourceMappingURL=.*$/m, "");
 const font = b64(path.join(project, "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"));
 const hero = b64(path.join(project, "public/hero-schwarzwald.webp"));
 const portrait = b64(path.join(project, "public/team/berkant-agyar.webp"));
+// Higgsfield-Loop (Kling 3.0 Turbo) als Spritesheet: 12 fps, 330 px, 8 Spalten.
+// Neu aus einem Clip: ffmpeg -i clip.mp4 -vf "fps=12,scale=330:330,colorlevels=rimin=0.035:gimin=0.035:bimin=0.035,tile=8x6" -frames:v 1 papierflieger.png
+const plane = b64(path.join(project, "scripts/email-src/papierflieger.png"));
+const PLANE = { fps: 12, size: 330, cols: 8, count: 48 };
 
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:200 800}
@@ -34,7 +38,7 @@ const page = await browser.newPage();
 await page.setContent(html, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.load('500 40px Bricolage'));
 
-const jobs = await page.evaluate(async ({ hero, portrait }) => {
+const jobs = await page.evaluate(async ({ hero, portrait, plane, PLANE }) => {
   const { GIFEncoder, quantize, applyPalette } = window.gifenc;
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const heroImg = await load("data:image/webp;base64," + hero);
@@ -139,108 +143,9 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     ctx.restore();
   }
 
-  // Briefmarke: helles Papier mit Zähnung, tiefblauer Druck, Logo in Blau 400.
-  function makeStamp() {
-    const w = 128, h = 156, r = 5, step = 16;
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = INK100;
-    ctx.fillRect(0, 0, w, h);
-    ctx.globalCompositeOperation = "destination-out";
-    const holes = (x0, y0, x1, y1) => {
-      const len = Math.hypot(x1 - x0, y1 - y0), n = Math.round(len / step);
-      for (let i = 0; i <= n; i++) {
-        ctx.beginPath();
-        ctx.arc(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-    holes(0, 0, w, 0); holes(0, h, w, h); holes(0, 0, 0, h); holes(w, 0, w, h);
-    ctx.globalCompositeOperation = "source-over";
-    const m = 13;
-    const g = ctx.createLinearGradient(0, m, 0, h - m);
-    g.addColorStop(0, "#0A3A52");
-    g.addColorStop(1, "#06212F");
-    ctx.fillStyle = g;
-    ctx.fillRect(m, m, w - 2 * m, h - 2 * m);
-    ctx.strokeStyle = "rgba(77,190,243,0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(m + 6, m + 6, w - 2 * m - 12, h - 2 * m - 12);
-    drawLogo(ctx, (w - 54) / 2, (h - 56) / 2, 56, BLUE400, 1);
-    return c;
-  }
-  const STAMP = makeStamp();
-
-  // Stempel: Doppelring mit Haken, daneben die Wellenlinien der Entwertung.
-  function postmark(ctx, cx, cy, t, t0) {
-    const ring = prog(t, t0, 0.55), check = prog(t, t0 + 0.3, 0.45), waves = prog(t, t0 + 0.15, 0.7);
-    if (ring <= 0) return;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-0.14);
-    ctx.strokeStyle = "rgba(77,190,243,0.92)";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 3;
-    for (const rr of [40, 32]) {
-      ctx.beginPath();
-      ctx.arc(0, 0, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ring);
-      ctx.stroke();
-    }
-    if (check > 0) {
-      const pts = [[-12, 1], [-3, 10], [14, -9]];
-      const seg1 = Math.hypot(9, 9), seg2 = Math.hypot(17, 19), L = seg1 + seg2;
-      ctx.setLineDash([L, L]);
-      ctx.lineDashOffset = L * (1 - check);
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(...pts[0]); ctx.lineTo(...pts[1]); ctx.lineTo(...pts[2]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    if (waves > 0) {
-      const x0 = -48, x1 = -170;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x0 - (x0 - x1) * waves, -40, (x0 - x1) * waves + 2, 80);
-      ctx.clip();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = "rgba(77,190,243,0.5)";
-      for (const oy of [-15, 0, 15]) {
-        ctx.beginPath();
-        for (let x = x0; x >= x1; x -= 2) {
-          const y = oy + Math.sin((x / 34) * Math.PI * 2) * 4.5;
-          x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
-  // Marke landet wie aufgedrückt: kommt groß und unscharf, setzt mit Schatten auf.
-  function stampDrop(ctx, x, y, t, t0) {
-    const p = (t - t0) / 0.5;
-    if (p <= 0) return;
-    const e = ease(p);
-    const s = 1 + 0.45 * (1 - e);
-    const rot = (-16 + 10 * e) * (Math.PI / 180);
-    ctx.save();
-    ctx.globalAlpha = Math.min(1, p * 2.5);
-    ctx.translate(x + STAMP.width / 2, y + STAMP.height / 2);
-    ctx.rotate(rot);
-    ctx.scale(s, s);
-    ctx.shadowColor = "rgba(0,0,0,0.5)";
-    ctx.shadowOffsetY = 6 + 18 * (1 - e);
-    ctx.shadowBlur = 18 + 30 * (1 - e);
-    ctx.filter = `blur(${(1 - e) * 5}px)`;
-    ctx.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2);
-    ctx.restore();
-  }
-
-  function header({ W, H, crop, lines, size, stamp }) {
+  // planeFrames: Frames des Higgsfield-Loops (Papierflieger auf Schwarz), werden
+  // per „screen“ in die rechte obere Ecke gelegt; Schwarz verschwindet dabei.
+  function header({ W, H, crop, lines, size, planeFrames }) {
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
     const ctx = c.getContext("2d");
@@ -251,80 +156,127 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     ctx.letterSpacing = `${-0.02 * size}px`;
     const lineLen = Math.max(...lines.map(l => ctx.measureText(l).width)) * 0.85;
     ctx.letterSpacing = "0px";
-    return {
-      c,
-      draw(t) {
-        background(ctx, W, H, crop);
-        drawLogo(ctx, pad, 52, 56, "#FFFFFF", prog(t, 0, 1.0));
-        wordmark(ctx, pad + 72, 52 + 28, 30, prog(t, 0.45, 0.6), "#FFFFFF");
-        const words = headline(ctx, lines, pad - 2, baseY, size, t, 0.55);
-        const lineStart = 0.55 + words * 0.11;
-        lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, lineStart, 0.9));
-        if (stamp) {
-          const sx = W - pad - STAMP.width, sy = 48;
-          stampDrop(ctx, sx, sy, t, lineStart + 0.25);
-          postmark(ctx, sx + 6, sy + 116, t, lineStart + 0.7);
-        }
-      },
+    const draw = (t, planeIndex = 0) => {
+      background(ctx, W, H, crop);
+      drawLogo(ctx, pad, 52, 56, "#FFFFFF", prog(t, 0, 1.0));
+      wordmark(ctx, pad + 72, 52 + 28, 30, prog(t, 0.45, 0.6), "#FFFFFF");
+      const words = headline(ctx, lines, pad - 2, baseY, size, t, 0.55);
+      lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, 0.55 + words * 0.11, 0.9));
+      if (planeFrames) {
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.drawImage(planeFrames[planeIndex], W - 330, 10, 330, 330);
+        ctx.restore();
+      }
     };
+    return { c, draw };
   }
 
-  function encodeGif(scene, { fps, dur, hold, repeat }) {
-    const { c, draw } = scene;
+  // frames: Liste von Zeichenaufrufen; region: Ausschnitt [x, y, w, h];
+  // palette: gemeinsame Palette, damit nebeneinanderliegende Bilder nahtlos passen.
+  function encodeGif(c, { frames: draws, delays, repeat, region, palette: shared, still, tolerance = 0 }) {
     const ctx = c.getContext("2d");
-    const n = Math.round(dur * fps);
-    const frames = [];
-    for (let i = 0; i <= n; i++) {
-      draw(i / fps);
-      frames.push(ctx.getImageData(0, 0, c.width, c.height).data.slice());
+    const [rx, ry, W, H] = region ?? [0, 0, c.width, c.height];
+    const frames = draws.map(d => { d(); return ctx.getImageData(rx, ry, W, H).data.slice(); });
+    let palette = shared;
+    if (!palette) {
+      const n = frames.length - 1;
+      const sample = new Uint8ClampedArray(frames[0].length * 3);
+      sample.set(frames[0], 0);
+      sample.set(frames[Math.floor(n / 2)], frames[0].length);
+      sample.set(frames[n], frames[0].length * 2);
+      palette = quantize(sample, 255);
     }
-    // Eine Palette für alle Frames, aus Anfang, Mitte und Ende
-    const sample = new Uint8ClampedArray(frames[0].length * 3);
-    sample.set(frames[0], 0);
-    sample.set(frames[Math.floor(n / 2)], frames[0].length);
-    sample.set(frames[n], frames[0].length * 2);
-    const palette = quantize(sample, 255);
     const T = palette.length; // Index für "unverändert" (transparent)
-    palette.push([0, 0, 0]);
+    const pal = [...palette, [0, 0, 0]];
     const gif = GIFEncoder();
     let prev = null;
     // Geordnetes Dithering (Bayer 4×4) gegen Stufen im Nebel. Es hängt nur von der
-    // Pixelposition ab, unveränderte Flächen bleiben also von Frame zu Frame gleich.
+    // Bildposition ab, unveränderte Flächen bleiben also von Frame zu Frame gleich.
     const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    const W = c.width;
     const dither = f => {
       const d = new Uint8ClampedArray(f);
       for (let k = 0, px = 0; k < d.length; k += 4, px++) {
-        const x = px % W, y = (px / W) | 0;
+        const x = (px % W) + rx, y = ((px / W) | 0) + ry;
         const o = (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.47) * 10;
         d[k] += o; d[k + 1] += o; d[k + 2] += o;
       }
       return d;
     };
     frames.forEach((f, i) => {
-      const idx = applyPalette(dither(f), palette.slice(0, T));
-      const delay = i === n ? hold : Math.round(1000 / fps);
+      const idx = applyPalette(dither(f), palette);
+      const delay = delays(i, frames.length);
+      // Unveränderte Pixel bleiben transparent; mit tolerance auch kaum sichtbare
+      // Änderungen (Videorauschen), verglichen mit dem, was gerade angezeigt wird.
       if (prev) {
         const diff = new Uint8Array(idx.length);
-        for (let k = 0; k < idx.length; k++) diff[k] = idx[k] === prev[k] ? T : idx[k];
-        gif.writeFrame(diff, c.width, c.height, { palette, delay, transparent: true, transparentIndex: T, dispose: 1 });
+        for (let k = 0; k < idx.length; k++) {
+          const a = palette[idx[k]], b = palette[prev[k]];
+          const same = idx[k] === prev[k] || (tolerance && Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) <= tolerance);
+          if (same) diff[k] = T; else { diff[k] = idx[k]; prev[k] = idx[k]; }
+        }
+        gif.writeFrame(diff, W, H, { palette: pal, delay, transparent: true, transparentIndex: T, dispose: 1 });
       } else {
-        gif.writeFrame(idx, c.width, c.height, { palette, delay, repeat, dispose: 1 });
+        gif.writeFrame(idx, W, H, { palette: pal, delay, repeat, dispose: 1 });
+        prev = idx.slice();
       }
-      prev = idx;
     });
     gif.finish();
     const bytes = gif.bytes();
     let s = ""; for (let k = 0; k < bytes.length; k++) s += String.fromCharCode(bytes[k]);
-    draw(dur);
-    return { gif: btoa(s), still: c.toDataURL("image/jpeg", 0.86).split(",")[1] };
+    (still ?? draws[draws.length - 1])();
+    const sc = document.createElement("canvas");
+    sc.width = W; sc.height = H;
+    sc.getContext("2d").drawImage(c, rx, ry, W, H, 0, 0, W, H);
+    return { gif: btoa(s), still: sc.toDataURL("image/jpeg", 0.86).split(",")[1] };
   }
+
+  // Einmal ablaufende Animation (Zeit 0 … dur), letzter Frame bleibt stehen.
+  const once = (draw, fps, dur) => {
+    const n = Math.round(dur * fps);
+    return {
+      frames: Array.from({ length: n + 1 }, (_, i) => () => draw(i / fps)),
+      delays: (i, len) => (i === len - 1 ? 60000 : Math.round(1000 / fps)),
+      repeat: -1,
+    };
+  };
 
   const res = {};
   const replyCrop = [180, 60, 2400];
-  res["reply-de"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Deine Nachricht", "ist angekommen."], size: 80, stamp: true }), { fps: 16, dur: 3.3, hold: 60000, repeat: -1 });
-  res["reply-en"] = encodeGif(header({ W: 1200, H: 640, crop: replyCrop, lines: ["Your message", "has arrived."], size: 80, stamp: true }), { fps: 16, dur: 3.2, hold: 60000, repeat: -1 });
-  res["anfrage"] = encodeGif(header({ W: 1200, H: 400, crop: [300, 520, 2400], lines: ["Neue Anfrage."], size: 76 }), { fps: 20, dur: 2.0, hold: 60000, repeat: -1 });
+  const sprite = await load("data:image/png;base64," + plane);
+  const planeFrames = Array.from({ length: PLANE.count }, (_, i) => {
+    const f = document.createElement("canvas");
+    f.width = f.height = PLANE.size;
+    f.getContext("2d").drawImage(sprite, (i % PLANE.cols) * PLANE.size, ((i / PLANE.cols) | 0) * PLANE.size, PLANE.size, PLANE.size, 0, 0, PLANE.size, PLANE.size);
+    return f;
+  });
+  // Palindrom: vorwärts und zurück, ohne die Endbilder doppelt, läuft dadurch nahtlos.
+  const pingpong = [...planeFrames.keys(), ...[...planeFrames.keys()].reverse().slice(1, -1)];
+  const SPLIT = 880; // links: Logo + Headline (einmal), rechts: Papierflieger (Schleife)
+  for (const [lang, lines, dur] of [["de", ["Deine Nachricht", "ist angekommen."], 3.0], ["en", ["Your message", "has arrived."], 2.9]]) {
+    const h = header({ W: 1200, H: 640, crop: replyCrop, lines, size: 80, planeFrames });
+    const ctx = h.c.getContext("2d");
+    const grab = (t, p) => { h.draw(t, p); return ctx.getImageData(0, 0, 1200, 640).data.slice(); };
+    const sample = new Uint8ClampedArray(1200 * 640 * 4 * 3);
+    sample.set(grab(dur, 0), 0);
+    sample.set(grab(dur, Math.floor(planeFrames.length / 2)), 1200 * 640 * 4);
+    sample.set(grab(dur * 0.4, planeFrames.length - 1), 1200 * 640 * 4 * 2);
+    const palette = quantize(sample, 255);
+    res[`reply-${lang}`] = encodeGif(h.c, { ...once(t => h.draw(t, 0), 16, dur), region: [0, 0, SPLIT, 640], palette });
+    res[`reply-${lang}-loop`] = encodeGif(h.c, {
+      frames: pingpong.map(p => () => h.draw(dur, p)),
+      delays: () => Math.round(1000 / PLANE.fps),
+      repeat: 0,
+      region: [SPLIT, 0, 1200 - SPLIT, 640],
+      palette,
+      tolerance: 18,
+      still: () => h.draw(dur, 0),
+    });
+  }
+  {
+    const h = header({ W: 1200, H: 400, crop: [300, 520, 2400], lines: ["Neue Anfrage."], size: 76 });
+    res["anfrage"] = encodeGif(h.c, once(t => h.draw(t), 20, 2.0));
+  }
 
   // Porträt mit umlaufendem Lichtbogen (Endlosschleife, wie PortraitRing)
   {
@@ -352,7 +304,11 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
       ctx.drawImage(portraitImg, 120, 20, 560, 560, cx - r, cx - r, r * 2, r * 2);
       ctx.restore();
     };
-    res["berkant"] = encodeGif({ c, draw }, { fps: 15, dur: 4 - 1 / 15, hold: Math.round(1000 / 15), repeat: 0 });
+    res["berkant"] = encodeGif(c, {
+      frames: Array.from({ length: 60 }, (_, i) => () => draw(i / 15)),
+      delays: () => Math.round(1000 / 15),
+      repeat: 0,
+    });
   }
 
   // Logo-Lockup für den Footer (transparent)
@@ -365,7 +321,7 @@ const jobs = await page.evaluate(async ({ hero, portrait }) => {
     res["logo"] = { png: c.toDataURL("image/png").split(",")[1] };
   }
   return res;
-}, { hero, portrait });
+}, { hero, portrait, plane, PLANE });
 
 for (const [name, r] of Object.entries(jobs)) {
   if (r.gif) fs.writeFileSync(path.join(out, `${name}.gif`), Buffer.from(r.gif, "base64"));
