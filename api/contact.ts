@@ -90,7 +90,7 @@ async function sendEmail(apiKey: string, email: Record<string, unknown>): Promis
 
 const ASSETS = `${SITE}/email`;
 // Nach neuem `node scripts/email-assets.mjs` hochzählen, sonst zeigen Gmail & Co. die alten Bilder aus dem Cache.
-const V = "?v=2";
+const V = "?v=3";
 const C = {
   ink950: "#0D1115",
   ink850: "#141E23",
@@ -154,12 +154,29 @@ ${opts.body}
 </html>`;
 }
 
+function heroImg(src: string, width: number, height: number, alt: string): string {
+  return `<img src="${ASSETS}/${src}${V}" width="${width}" height="${height}" alt="${esc(alt)}" style="display:block;width:100%;max-width:${width}px;height:auto;border:0;outline:none;text-decoration:none;color:#FFFFFF;font-family:${FONT_HEAD};font-size:28px;font-weight:500;background:${C.ink950}">`;
+}
+// GIF für alle, fertiges JPG für Outlook unter Windows (spielt keine GIFs ab).
+const gifOrJpg = (name: string, width: number, height: number, alt: string) =>
+  `<!--[if mso]>${heroImg(`${name}.jpg`, width, height, alt)}<![endif]-->
+<!--[if !mso]><!-->${heroImg(`${name}.gif`, width, height, alt)}<!--<![endif]-->`;
+
 function heroImage(name: string, height: number, alt: string): string {
-  const img = (src: string) =>
-    `<img src="${ASSETS}/${src}${V}" width="600" height="${height}" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;color:#FFFFFF;font-family:${FONT_HEAD};font-size:28px;font-weight:500;background:${C.ink950}">`;
   return `<tr><td style="padding:0;line-height:0;font-size:0">
-<!--[if mso]>${img(`${name}.jpg`)}<![endif]-->
-<!--[if !mso]><!-->${img(`${name}.gif`)}<!--<![endif]-->
+${gifOrJpg(name, 600, height, alt)}
+</td></tr>`;
+}
+
+// Kopf der Bestätigung in zwei Teilen: links Logo + Headline (läuft einmal ab),
+// rechts der Papierflieger aus Higgsfield (Endlosschleife).
+function heroSplit(name: string, alt: string): string {
+  const cell = "padding:0;line-height:0;font-size:0;vertical-align:top";
+  return `<tr><td style="padding:0;line-height:0;font-size:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="440" style="width:73.333%;${cell}">${gifOrJpg(name, 440, 320, alt)}</td>
+<td width="160" style="width:26.667%;${cell}">${gifOrJpg(`${name}-loop`, 160, 320, "")}</td>
+</tr></table>
 </td></tr>`;
 }
 
@@ -327,7 +344,7 @@ function autoReply(p: Payload) {
   const p16 = `font-family:${FONT_BODY};font-size:16px;line-height:1.65;color:${C.ink300}`;
   const wa = `${WHATSAPP}?text=${encodeURIComponent(t.waText)}`;
 
-  const body = `${heroImage(`reply-${p.language}`, 320, t.alt)}
+  const body = `${heroSplit(`reply-${p.language}`, t.alt)}
 <tr><td class="px" style="padding:8px 40px 0">
 <p class="rise d1" style="margin:0 0 16px;font-family:${FONT_BODY};font-size:17px;line-height:1.6;color:${C.ink100}">${esc(hello)}</p>
 ${t.body.map((line, i) => `<p class="rise d${i + 2}" style="margin:0 0 16px;${p16}">${esc(line)}</p>`).join("\n")}
