@@ -39,7 +39,30 @@ await page.setContent(html, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.load('500 40px Bricolage'));
 
 const jobs = await page.evaluate(async ({ hero, portrait, plane, PLANE }) => {
-  const { GIFEncoder, quantize, applyPalette } = window.gifenc;
+  const { GIFEncoder, quantize } = window.gifenc;
+  // Exakte Zuordnung zur nächsten Palettenfarbe. gifencs applyPalette cacht grob
+  // nach RGB565 und abhängig von der Reihenfolge: Gleiche Farben landen dann links
+  // und rechts der Schnittkante auf verschiedenen Einträgen.
+  function applyPalette(rgba, palette) {
+    const out = new Uint8Array(rgba.length / 4);
+    const cache = new Map();
+    for (let k = 0, i = 0; k < rgba.length; k += 4, i++) {
+      const r = rgba[k], g = rgba[k + 1], b = rgba[k + 2];
+      const key = (r << 16) | (g << 8) | b;
+      let best = cache.get(key);
+      if (best === undefined) {
+        let d = Infinity;
+        for (let j = 0; j < palette.length; j++) {
+          const p = palette[j];
+          const e = (p[0] - r) ** 2 + (p[1] - g) ** 2 + (p[2] - b) ** 2;
+          if (e < d) { d = e; best = j; }
+        }
+        cache.set(key, best);
+      }
+      out[i] = best;
+    }
+    return out;
+  }
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const heroImg = await load("data:image/webp;base64," + hero);
   const portraitImg = await load("data:image/webp;base64," + portrait);
@@ -163,9 +186,20 @@ const jobs = await page.evaluate(async ({ hero, portrait, plane, PLANE }) => {
       const words = headline(ctx, lines, pad - 2, baseY, size, t, 0.55);
       lightLine(ctx, pad, H - pad + 2, lineLen, prog(t, 0.55 + words * 0.11, 0.9));
       if (planeFrames) {
+        // Ecke abdunkeln, damit der Flieger wie die Leistungs-Kacheln auf fast
+        // Schwarz steht und sich vom Nebel abhebt.
+        // Weicher Verlauf (viele Stopps, ease-out), sonst entsteht ein sichtbarer Rand.
+        const R = 360, cx = W - 170, cy = 140;
+        const v = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+        for (let k = 0; k <= 12; k++) {
+          const u = k / 12;
+          v.addColorStop(u, `rgba(13,17,21,${(0.9 * Math.pow(1 - u, 2) * (1 + 2 * u)).toFixed(3)})`);
+        }
+        ctx.fillStyle = v;
+        ctx.fillRect(cx - R, 0, W - (cx - R), cy + R);
         ctx.save();
         ctx.globalCompositeOperation = "screen";
-        ctx.drawImage(planeFrames[planeIndex], W - 330, 10, 330, 330);
+        ctx.drawImage(planeFrames[planeIndex], W - 360, -50, 380, 380);
         ctx.restore();
       }
     };
@@ -257,10 +291,16 @@ const jobs = await page.evaluate(async ({ hero, portrait, plane, PLANE }) => {
     const h = header({ W: 1200, H: 640, crop: replyCrop, lines, size: 80, planeFrames });
     const ctx = h.c.getContext("2d");
     const grab = (t, p) => { h.draw(t, p); return ctx.getImageData(0, 0, 1200, 640).data.slice(); };
-    const sample = new Uint8ClampedArray(1200 * 640 * 4 * 3);
+    const full = 1200 * 640 * 4;
+    // Die dunkle Ecke (Verlauf um die Schnittkante) zusätzlich gewichten, sonst hat
+    // die Palette dort zu grobe Stufen und an x = SPLIT entsteht eine sichtbare Kante.
+    h.draw(dur, 0);
+    const corner = ctx.getImageData(640, 0, 560, 400).data;
+    const sample = new Uint8ClampedArray(full * 3 + corner.length * 3);
     sample.set(grab(dur, 0), 0);
-    sample.set(grab(dur, Math.floor(planeFrames.length / 2)), 1200 * 640 * 4);
-    sample.set(grab(dur * 0.4, planeFrames.length - 1), 1200 * 640 * 4 * 2);
+    sample.set(grab(dur, Math.floor(planeFrames.length / 2)), full);
+    sample.set(grab(dur * 0.4, planeFrames.length - 1), full * 2);
+    for (let k = 0; k < 3; k++) sample.set(corner, full * 3 + corner.length * k);
     const palette = quantize(sample, 255);
     res[`reply-${lang}`] = encodeGif(h.c, { ...once(t => h.draw(t, 0), 16, dur), region: [0, 0, SPLIT, 640], palette });
     res[`reply-${lang}-loop`] = encodeGif(h.c, {
