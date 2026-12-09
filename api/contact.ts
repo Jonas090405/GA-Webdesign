@@ -222,7 +222,28 @@ function notification(p: Payload) {
   const origin = p.subject.replace(/^Anfrage\s+/i, "");
   const lang = p.language === "en" ? "Englisch" : "Deutsch";
   const replySubject = p.language === "en" ? "Your request at G&A Webdesign" : "Deine Anfrage bei G&A Webdesign";
-  const mailto = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(replySubject)}`;
+  // „Antworten“ öffnet eine fertige Antwort: Anrede mit Vornamen, Platz zum Schreiben,
+  // darunter die Anfrage als Zitat. Gekürzt, weil manche Mailprogramme lange mailto-Links abschneiden.
+  const first = safeName(p.name);
+  const day = new Intl.DateTimeFormat(p.language === "en" ? "en-GB" : "de-DE", {
+    timeZone: "Europe/Berlin",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+  const quoted = (p.message.length > 1500 ? `${p.message.slice(0, 1500).trimEnd()} …` : p.message)
+    .split(/\r?\n/)
+    .map(l => `> ${l}`)
+    .join("\r\n");
+  const replyBody = [
+    p.language === "en" ? (first ? `Hi ${first},` : "Hi,") : first ? `Hallo ${first},` : "Hallo,",
+    "",
+    "",
+    "",
+    p.language === "en" ? `Your message from ${day}:` : `Deine Nachricht vom ${day}:`,
+    quoted,
+  ].join("\r\n");
+  const mailto = `mailto:${encodeURIComponent(p.email).replace("%40", "@")}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
 
   const rows: [string, string][] = [
     ["E-Mail", `<a href="mailto:${esc(p.email)}" style="color:${C.blue400};text-decoration:none">${esc(p.email)}</a>`],
