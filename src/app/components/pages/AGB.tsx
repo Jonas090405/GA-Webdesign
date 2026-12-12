@@ -16,7 +16,7 @@ export function AGB() {
           Allgemeine Geschäftsbedingungen
         </h1>
         <p className="mt-4 text-ink-300 text-[14px]">
-          G&amp;A Webdesign GbR · Stand: November 2026
+          G&amp;A Webdesign GbR · Stand: Dezember 2026
         </p>
         <GermanOnlyNotice />
       </FadeIn>
@@ -65,8 +65,8 @@ export function AGB() {
               <li>Technische SEO-Grundleistungen, insbesondere Meta-Beschreibungen, Strukturierung und Entwicklung der Webseite nach SEO-Richtlinien, Sitemap-Integration sowie Einreichung bei Google Search Console</li>
             </ul>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Der konkrete Leistungsumfang ergibt sich aus dem individuellen Angebot, der Leistungsbeschreibung,
-              dem gebuchten Paket oder sonstigen vertraglichen Vereinbarungen. Beschreibungen auf der Website der
+              Der konkrete Leistungsumfang ergibt sich aus dem individuellen Angebot, der Leistungsbeschreibung
+              oder sonstigen vertraglichen Vereinbarungen. Beschreibungen auf der Website der
               G&amp;A Webdesign GbR (z. B. Leistungsseite oder FAQ) dienen der allgemeinen Information; bei
               Abweichungen ist das individuelle Angebot maßgeblich.
             </p>
@@ -107,9 +107,7 @@ export function AGB() {
               der Leistungserbringung zustande.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Es gelten die im individuellen Angebot genannten Preise. Soweit dort keine Angabe erfolgt, gelten
-              die zum Zeitpunkt des Vertragsschlusses auf ga-webdesign.de/leistungen veröffentlichten Preise
-              (nachfolgend „aktuelle Preisliste“).
+              Es gelten die im individuellen Angebot genannten Preise.
             </p>
           </Card>
         </FadeIn>
@@ -184,7 +182,7 @@ export function AGB() {
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Nach erfolgter Abnahme gewünschte weitere Anpassungen oder Inhaltserweiterungen sind nur im
-              Rahmen eines gebuchten Wartungspakets oder gegen gesonderte Vergütung geschuldet.
+              Rahmen einer vereinbarten Wartung oder gegen gesonderte Vergütung geschuldet.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Für erstellte Webseiten gilt nach Abnahme eine Gewährleistungsfrist von zwölf Monaten.
@@ -247,10 +245,11 @@ export function AGB() {
               erfolgt über die Infrastruktur sorgfältig ausgewählter Drittanbieter gemäß Abschnitt 9.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Das Hosting bei vorhandener Domain kostet 5 EUR pro Monat. Bei gewünschter Domain-Beschaffung
-              und Einrichtung beträgt das Hosting ebenfalls 5 EUR pro Monat, zuzüglich der tatsächlichen
-              Domainkosten entsprechend der gewünschten Domain sowie einer einmaligen Einrichtungspauschale
-              von 60 EUR.
+              Das Hosting umfasst den Betrieb der Webseite auf einer vorhandenen oder einer von der G&amp;A
+              Webdesign GbR beschafften Domain. Benötigt die Webseite eine Datenbank, wird diese über einen
+              Datenbankdienst gemäß Abschnitt 9 bereitgestellt. Die Vergütung für das Hosting sowie für eine etwaige Domain-Beschaffung
+              und Einrichtung ergibt sich aus dem individuellen Angebot; Domainkosten werden gemäß Abschnitt 9
+              weiterberechnet.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Im Rahmen des Hostings wird mindestens einmal monatlich geprüft, ob die Webseite online erreichbar
@@ -334,45 +333,25 @@ export function AGB() {
         <FadeIn delay={0.32}>
           <Card>
             <div className="text-brand text-[12px] tracking-[0.25em] mb-4">
-              10. Wartungspakete für Webseiten
+              10. Wartung von Webseiten
             </div>
 
-            <div className="space-y-5">
-              <div>
-                <p className="text-ink-100 text-[14px] font-medium mb-2">Basis – Preis gemäß aktueller Preisliste</p>
-                <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand">
-                  <li>Überwachung</li>
-                  <li>Meldung von Problemen</li>
-                  <li>Beratung bei Problemen</li>
-                  <li>Sicherheits- und Datenschutzupdates</li>
-                  <li>Technische Instandhaltung</li>
-                  <li>WCAG-Konformitätsinstandhaltung</li>
-                </ul>
-              </div>
-              <div
-                className="h-px"
-                style={{ background: "rgb(var(--blue-400-rgb) / 0.08)" }}
-              />
-              <div>
-                <p className="text-ink-100 text-[14px] font-medium mb-2">Erweitert – Preis gemäß aktueller Preisliste</p>
-                <p className="text-ink-300 text-[13px] mb-2">Alle Leistungen aus Basis, zusätzlich:</p>
-                <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand">
-                  <li>2 Inhaltsanpassungen pro Monat</li>
-                </ul>
-              </div>
-              <div
-                className="h-px"
-                style={{ background: "rgb(var(--blue-400-rgb) / 0.08)" }}
-              />
-              <div>
-                <p className="text-ink-100 text-[14px] font-medium mb-2">Erweitert+ – Preis gemäß aktueller Preisliste</p>
-                <p className="text-ink-300 text-[13px] mb-2">Alle Leistungen aus Basis, zusätzlich:</p>
-                <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand">
-                  <li>4 Inhaltsanpassungen pro Monat</li>
-                  <li>1 Inhaltserweiterung pro Monat</li>
-                </ul>
-              </div>
-            </div>
+            <p className="text-ink-200 text-[14px] leading-relaxed">
+              Die Wartung wird für Webseiten mit und ohne CMS angeboten. Ihr Umfang wird individuell vereinbart
+              und ergibt sich aus dem Angebot. Vereinbart werden können insbesondere:
+            </p>
+            <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand mt-3">
+              <li>Überwachung (Monitoring)</li>
+              <li>Meldung von und Beratung bei Problemen</li>
+              <li>Sicherheits- und Datenschutzupdates</li>
+              <li>Technische Instandhaltung</li>
+              <li>WCAG-Konformitätsinstandhaltung</li>
+              <li>Inhaltsanpassungen</li>
+              <li>Inhaltserweiterungen</li>
+            </ul>
+            <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
+              Anzahl und Turnus der Inhaltsanpassungen und Inhaltserweiterungen ergeben sich aus dem Angebot.
+            </p>
 
             <div
               className="h-px my-5"
@@ -412,8 +391,9 @@ export function AGB() {
               Unterseiten oder vergleichbare Inhaltserweiterungen.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Nicht genutzte Anpassungen oder Erweiterungen verfallen jeweils zum Monatsende. Eine Übertragung
-              in Folgemonate findet nicht statt.
+              Ist ein monatliches Kontingent an Anpassungen oder Erweiterungen vereinbart, verfallen nicht
+              genutzte Anpassungen oder Erweiterungen jeweils zum Monatsende. Eine Übertragung in Folgemonate
+              findet nicht statt.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Innerhalb der Geschäftszeiten Montag bis Freitag von 10:30 Uhr bis 18:00 Uhr reagiert die G&amp;A
@@ -428,33 +408,15 @@ export function AGB() {
         <FadeIn delay={0.35}>
           <Card>
             <div className="text-brand text-[12px] tracking-[0.25em] mb-4">
-              11. CMS-Pakete
+              11. CMS
             </div>
 
-            <div className="space-y-5">
-              <div>
-                <p className="text-ink-100 text-[14px] font-medium mb-2">Basis CMS – Preis gemäß aktueller Preisliste</p>
-                <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand">
-                  <li>Individuelles CMS</li>
-                  <li>CMS-Instandhaltung</li>
-                  <li>Sicherheits- und Datenschutzupdates</li>
-                  <li>Überwachung &amp; Meldung von Problemen</li>
-                  <li>Beratung bei Problemen</li>
-                  <li>Technische Instandhaltung</li>
-                </ul>
-              </div>
-              <div
-                className="h-px"
-                style={{ background: "rgb(var(--blue-400-rgb) / 0.08)" }}
-              />
-              <div>
-                <p className="text-ink-100 text-[14px] font-medium mb-2">Erweitert CMS – Preis gemäß aktueller Preisliste</p>
-                <p className="text-ink-300 text-[13px] mb-2">Alle Leistungen aus Basis CMS, zusätzlich:</p>
-                <ul className="text-ink-200 text-[14px] leading-relaxed space-y-1 pl-4 list-disc marker:text-brand">
-                  <li>1 Inhaltserweiterung pro Monat</li>
-                </ul>
-              </div>
-            </div>
+            <p className="text-ink-200 text-[14px] leading-relaxed">
+              Auf Wunsch richtet die G&amp;A Webdesign GbR ein auf den Auftraggeber zugeschnittenes CMS ein und
+              übernimmt dessen laufende Instandhaltung einschließlich Sicherheits- und Datenschutzupdates. Umfang
+              und Vergütung ergeben sich aus dem individuellen Angebot; weitere Wartungsleistungen können nach
+              Abschnitt 10 vereinbart werden.
+            </p>
 
             <div
               className="h-px my-5"
@@ -538,7 +500,7 @@ export function AGB() {
               fällig.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Laufende Leistungen, insbesondere Hosting, Wartungs- und CMS-Pakete sowie weiterberechnete
+              Laufende Leistungen, insbesondere Hosting, Wartungs- und CMS-Leistungen sowie weiterberechnete
               Drittkosten nach Abschnitt 9, werden monatlich im Voraus abgerechnet. Die Rechnung wird jeweils
               zum 25. des Vormonats gestellt und ist innerhalb von 7 Tagen ab Rechnungsdatum ohne Abzug zur
               Zahlung fällig. Beginnt eine laufende Leistung im Laufe eines Monats, wird dieser Monat anteilig
@@ -555,7 +517,7 @@ export function AGB() {
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               <strong className="text-ink-100">Preisanpassung laufender Leistungen.</strong> Die G&amp;A
-              Webdesign GbR kann die Preise für Hosting, Wartungs- und CMS-Pakete nach billigem Ermessen
+              Webdesign GbR kann die Preise für Hosting, Wartungs- und CMS-Leistungen nach billigem Ermessen
               (§ 315 BGB) anpassen, wenn sich die Kosten ihrer Erbringung seit Vertragsschluss oder der letzten
               Anpassung verändert haben. Maßgeblich sind insbesondere die Kosten für Personal und Arbeitszeit,
               für Software, Lizenzen und Infrastruktur sowie die allgemeine Preisentwicklung. Steigende Kosten
@@ -617,7 +579,7 @@ export function AGB() {
             <p className="text-ink-200 text-[14px] leading-relaxed">
               Verträge über die Erstellung von Webseiten sind Werkverträge, die auf die Einräumung von
               Nutzungsrechten an den Arbeitsergebnissen gerichtet sind. Das Hosting ist eine Dienstleistung;
-              Wartungs- und CMS-Pakete enthalten dienst- und werkvertragliche Elemente.
+              Wartungs- und CMS-Leistungen enthalten dienst- und werkvertragliche Elemente.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Die Urheberrechte an allen im Rahmen des Projekts erstellten Werken, insbesondere Quellcode,
@@ -812,7 +774,7 @@ export function AGB() {
               20. Laufzeit, Kündigung und Vertragsende
             </div>
             <p className="text-ink-200 text-[14px] leading-relaxed">
-              Laufende Leistungen wie Hosting, Wartungs- und CMS-Pakete werden auf unbestimmte Zeit
+              Laufende Leistungen wie Hosting, Wartungs- und CMS-Leistungen werden auf unbestimmte Zeit
               geschlossen. Kündigungen bedürfen der Textform (z. B. E-Mail).
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
@@ -845,8 +807,8 @@ export function AGB() {
               offenen Forderungen und gegen Zahlung der Übergabepauschale nach Abschnitt 15 möglich.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Mit Beendigung des Hostings enden zugleich alle darauf aufbauenden Wartungs- und CMS-Pakete zum
-              selben Zeitpunkt. Wartungs- und CMS-Pakete können dagegen einzeln gekündigt werden, ohne dass das
+              Mit Beendigung des Hostings enden zugleich alle darauf aufbauenden Wartungs- und CMS-Leistungen zum
+              selben Zeitpunkt. Wartungs- und CMS-Leistungen können dagegen einzeln gekündigt werden, ohne dass das
               Hosting endet.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">

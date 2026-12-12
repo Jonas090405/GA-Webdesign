@@ -136,7 +136,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Einrichtung auf neuer oder vorhandener Domain",
                 "SSL-Verschlüsselung und DSGVO-konforme Einrichtung",
                 "Vorschau-Link vor dem Livegang",
-                "Hosting für 5 €/Monat, monatlich kündbar",
+                "Hosting, monatlich kündbar",
               ],
             },
           ],
@@ -321,7 +321,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
               points: [
                 "Maßgeschneidertes Headless CMS",
                 "Nur die Felder, die du wirklich bearbeitest",
-                "Hosting, CMS-Updates und Wartung im CMS-Paket enthalten",
+                "CMS-Updates und Pflege als Teil deiner Wartung",
               ],
             },
           ],
@@ -416,14 +416,14 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
           id: "wartung",
           title: "Wartung & Support",
           lead: "Damit deine Seite sicher und aktuell bleibt.",
-          body: "Wir überwachen deine Seite, spielen Sicherheits- und Datenschutzupdates ein und melden uns, wenn etwas nicht stimmt. In den größeren Paketen setzen wir auch Änderungen an Texten und Bildern für dich um.",
+          body: "Wir überwachen deine Seite, spielen Sicherheits- und Datenschutzupdates ein und melden uns, wenn etwas nicht stimmt. Auf Wunsch ändern wir auch Texte und Bilder für dich oder erweitern deine Seite. Was davon dazugehört, stellen wir nach deinem Bedarf zusammen.",
           lists: [
             {
               points: [
                 "Überwachung und Meldung bei Problemen",
                 "Sicherheits- und Datenschutzupdates",
                 "Barrierefreiheit bleibt erhalten",
-                "Inhaltsanpassungen je nach Paket",
+                "Inhaltsanpassungen und -erweiterungen nach Bedarf",
               ],
             },
           ],
@@ -481,7 +481,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
                 "Setup on a new or existing domain",
                 "SSL encryption and GDPR-compliant setup",
                 "Preview link before launch",
-                "Hosting for €5/month, cancel monthly",
+                "Hosting you can cancel monthly",
               ],
             },
           ],
@@ -666,7 +666,7 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
               points: [
                 "Custom headless CMS",
                 "Only the fields you actually edit",
-                "Hosting, CMS updates and maintenance included in the CMS plan",
+                "CMS updates and upkeep as part of your maintenance",
               ],
             },
           ],
@@ -761,14 +761,14 @@ export const SERVICE_GROUPS: { de: ServiceGroup[]; en: ServiceGroup[] } = {
           id: "wartung",
           title: "Maintenance & support",
           lead: "Keeps your site secure and up to date.",
-          body: "We monitor your site, install security and privacy updates and get in touch if something's wrong. In the bigger plans, we also make changes to your text and images for you.",
+          body: "We monitor your site, install security and privacy updates and get in touch if something's wrong. If you like, we also change text and images for you or add to your site. We put together what's included based on what you need.",
           lists: [
             {
               points: [
                 "Monitoring and alerts when something's wrong",
                 "Security and privacy updates",
                 "Your site stays accessible",
-                "Content updates depending on your plan",
+                "Content updates and additions as needed",
               ],
             },
           ],

@@ -21,8 +21,8 @@ import { useCopy, useLocalePath } from "../../i18n";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const COPY = {
-  de: { ask: "Dazu anfragen", prices: "Pakete und Preise ansehen" },
-  en: { ask: "Ask about this", prices: "See plans and prices" },
+  de: { ask: "Dazu anfragen", prices: "Mehr zur Wartung" },
+  en: { ask: "Ask about this", prices: "More on maintenance" },
 };
 
 function isServiceId(id: string): id is ServiceId {

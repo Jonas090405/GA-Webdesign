@@ -70,16 +70,16 @@ const FAQS: { de: FAQ[]; en: FAQ[] } = {
     a: "Dafür legen wir mit GEO (Generative Engine Optimization) die Grundlage: Jede Webseite bekommt von uns strukturierte Daten zu deinem Betrieb, Inhalte, die typische Kundenfragen direkt beantworten, und eine llms.txt, die KI-Systemen einen Überblick über deine Seite gibt. Welche Quellen ChatGPT, Perplexity oder Googles KI-Übersicht am Ende nennen, entscheiden diese Systeme selbst – garantieren kann das also niemand. Auf Wunsch prüfen wir regelmäßig, was KI-Assistenten über dich antworten, und bauen deine Inhalte gezielt aus.",
   },
   {
-    q: "Was kostet das Hosting?",
-    a: "Das Hosting kostet 5 € im Monat und ist monatlich kündbar. Hast du noch keine Domain, besorgen und richten wir sie dir ein – dafür kommen einmalig 60 € Einrichtung plus die Kosten deiner Wunschdomain dazu. Wir prüfen regelmäßig, ob deine Seite erreichbar ist, und melden uns bei einem Ausfall innerhalb von 24 Stunden an Werktagen, nachdem wir davon erfahren haben.",
+    q: "Was gehört zum Hosting und was kostet es?",
+    a: "Wir hosten deine Webseite, besorgen auf Wunsch deine Domain oder binden deine vorhandene ein und stellen eine Datenbank bereit, wenn deine Seite eine braucht. Was das kostet, richtet sich nach deinem Bedarf – du bekommst es vorab in deinem Angebot, und das Hosting ist monatlich kündbar. Wir prüfen regelmäßig, ob deine Seite erreichbar ist, und melden uns bei einem Ausfall innerhalb von 24 Stunden an Werktagen, nachdem wir davon erfahren haben.",
   },
   {
     q: "Was ist wenn ich nach dem Launch noch etwas ändern möchte?",
-    a: "Wir sind auch danach für dich da. Du kannst dir ein CMS (Content Management System – ein Tool zum selbst Bearbeiten von Texten & Bildern, ohne Programmierkenntnisse) einrichten lassen, eines unserer Wartungspakete buchen oder direkt bei uns anfragen – wir erstellen dir ein Angebot je nach Aufwand.",
+    a: "Wir sind auch danach für dich da. Du kannst dir ein CMS (Content Management System – ein Tool zum selbst Bearbeiten von Texten & Bildern, ohne Programmierkenntnisse) einrichten lassen, ein Wartungspaket mit uns vereinbaren oder direkt bei uns anfragen – wir erstellen dir ein Angebot je nach Aufwand.",
   },
   {
-    q: "Was ist der Unterschied zwischen den Wartungspaketen?",
-    a: "Basis (15 €/Mon.): Überwachung, Meldung & Beratung bei Problemen, Sicherheits- & Datenschutzupdates, technische Instandhaltung und Erhalt der Barrierefreiheit. Erweitert (50 €/Mon.): plus zwei Inhaltsanpassungen pro Monat – z. B. Texte oder Bilder. Erweitert+ (200 €/Mon.): vier Anpassungen und eine Inhaltserweiterung pro Monat, z. B. eine neue Unterseite.",
+    q: "Was umfasst die Wartung?",
+    a: "Das stellen wir individuell mit dir zusammen – für Webseiten mit und ohne CMS. Zur Auswahl stehen Überwachung, Meldung & Beratung bei Problemen, Sicherheits- & Datenschutzupdates, technische Instandhaltung und der Erhalt der Barrierefreiheit. Dazu kommen auf Wunsch Inhaltsanpassungen, z. B. neue Texte oder Bilder, und Inhaltserweiterungen wie eine neue Unterseite. Umfang und Preis richten sich danach, was deine Seite braucht.",
   },
   {
     q: "Arbeitet ihr auch überregional?",
@@ -136,16 +136,16 @@ const FAQS: { de: FAQ[]; en: FAQ[] } = {
       a: "We lay the groundwork with GEO (generative engine optimization): every website we build gets structured data about your business, content that answers typical customer questions directly and an llms.txt that gives AI systems an overview of your site. Which sources ChatGPT, Perplexity or Google's AI Overviews end up citing is up to those systems, so nobody can guarantee it. If you like, we regularly check what AI assistants say about you and expand your content where it counts.",
     },
     {
-      q: "How much does hosting cost?",
-      a: "Hosting costs €5/month and you can cancel monthly. If you don't have a domain yet, we'll get one and set it up for you – that's a one-time €60 setup fee plus the cost of the domain you pick. We regularly check that your site is up, and if it goes down, we'll get in touch within 24 hours on business days after we find out.",
+      q: "What's included in hosting, and what does it cost?",
+      a: "We host your website, get a domain for you if you need one or connect your existing domain, and set up a database if your site needs one. The cost depends on what you need – you'll see it upfront in your quote, and you can cancel hosting monthly. We regularly check that your site is up, and if it goes down, we'll get in touch within 24 hours on business days after we find out.",
     },
     {
       q: "What if I want to change something after launch?",
-      a: "We're still here for you after launch. You can have a CMS set up (content management system – a tool for editing text & images yourself, no coding required), book one of our maintenance plans or just ask us directly – we'll send you a quote based on the work involved.",
+      a: "We're still here for you after launch. You can have a CMS set up (content management system – a tool for editing text & images yourself, no coding required), set up a maintenance plan with us or just ask us directly – we'll send you a quote based on the work involved.",
     },
     {
-      q: "What's the difference between the maintenance plans?",
-      a: "Basic (€15/month): monitoring, alerts & advice when problems come up, security & privacy updates, technical upkeep and keeping your site accessible. Extended (€50/month): adds two content changes per month – e.g. text or images. Extended+ (€200/month): four changes and one content addition per month, e.g. a new subpage.",
+      q: "What does maintenance include?",
+      a: "We put it together with you – for websites with or without a CMS. You can choose from monitoring, alerts & advice when problems come up, security & privacy updates, technical upkeep and keeping your site accessible. On top of that, we can handle content updates, such as new text or images, and content additions like a new subpage. Scope and price depend on what your site needs.",
     },
     {
       q: "Do you work with clients outside your region?",
