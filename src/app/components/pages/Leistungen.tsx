@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { motion } from "motion/react";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { Card } from "../Card";
 import { PrimaryButton, TertiaryButton } from "../Button";
@@ -272,7 +271,7 @@ function WebseitePreisCard({ contactTo }: { contactTo: string }) {
           <div className="mb-6">
             <div className="flex items-baseline gap-2">
               <span
-                className="text-[42px] xl:text-[50px] font-light tracking-tight text-blue-400"
+                className="text-[42px] xl:text-[50px] font-normal tracking-tight text-blue-400"
               >
                 {t.price}
               </span>
@@ -330,24 +329,31 @@ function WebseitePreisCard({ contactTo }: { contactTo: string }) {
 }
 
 // ─── Hosting-Karte ─────────────────────────────────────────────────────────────
+// Ohne Preise: Die Karte zählt auf, was zum Betrieb der Seite gehört.
 const HOSTING_COPY = {
   de: {
     title: "Hosting & Domain",
-    body: "Wir kümmern uns um alles – Hosting, Domain-Beschaffung und Einrichtung. Du musst dich um nichts kümmern.",
-    existing: "Hosting bei vorhandener Domain",
-    perMonth: "5 €/Monat",
-    newDomain: "Domain-Beschaffung & Einrichtung",
-    domainFees: "+ Domainkosten je nach Wunschdomain",
-    setupFee: "+ 60 € Einrichtung (einmalig)",
+    body: "Wir kümmern uns um alles – Hosting, Domain, Datenbank und Einrichtung. Du musst dich um nichts kümmern.",
+    items: [
+      "Hosting deiner Webseite, monatlich kündbar",
+      "Beschaffung & Einrichtung deiner Wunschdomain",
+      "Einbindung deiner vorhandenen Domain",
+      "Datenbank, wenn deine Seite eine braucht",
+      "SSL-Verschlüsselung (HTTPS)",
+      "Regelmäßige Prüfung der Erreichbarkeit",
+    ],
   },
   en: {
     title: "Hosting & domain",
-    body: "We take care of everything – hosting, getting your domain and setting it all up. You don't have to worry about a thing.",
-    existing: "Hosting for your existing domain",
-    perMonth: "€5/month",
-    newDomain: "Domain registration & setup",
-    domainFees: "+ domain fees depending on your domain",
-    setupFee: "+ €60 one-time setup",
+    body: "We take care of everything – hosting, your domain, a database and the setup. You don't have to worry about a thing.",
+    items: [
+      "Hosting for your website, cancel monthly",
+      "Registering & setting up the domain you want",
+      "Connecting your existing domain",
+      "A database, if your site needs one",
+      "SSL encryption (HTTPS)",
+      "Regular uptime checks",
+    ],
   },
 };
 
@@ -355,287 +361,108 @@ function HostingCard() {
   const t = useCopy(HOSTING_COPY);
   return (
     <Card>
-      <div className="flex flex-col h-full">
-        <div className="flex items-center gap-2 mb-3">
-          <div
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
-            style={{ background: "rgb(var(--blue-400-rgb) / 0.1)", border: "1px solid rgb(var(--blue-400-rgb) / 0.18)" }}
-          >
-            <Server size={16} style={{ color: "var(--blue-400)" }} />
-          </div>
-          <h3 className="text-white text-[17px] xl:text-[19px] 2xl:text-[21px] font-medium">{t.title}</h3>
+      <div className="flex items-center gap-2 mb-3">
+        <div
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
+          style={{ background: "rgb(var(--blue-400-rgb) / 0.1)", border: "1px solid rgb(var(--blue-400-rgb) / 0.18)" }}
+        >
+          <Server size={16} style={{ color: "var(--blue-400)" }} />
         </div>
-        <p className="text-ink-300 text-[13px] 2xl:text-[14px] leading-relaxed mb-5">
-          {t.body}
-        </p>
-        <div className="space-y-2">
-          {/* Hosting bei vorhandener Domain */}
-          <div
-            className="flex items-center justify-between rounded-lg px-3 py-2"
-            style={{ background: "rgb(var(--blue-400-rgb) / 0.05)", border: "1px solid rgb(var(--blue-400-rgb) / 0.1)" }}
-          >
-            <span className="text-ink-200 text-[12px]">{t.existing}</span>
-            <span className="text-[12px] font-semibold ml-3 shrink-0 text-blue-400">
-              {t.perMonth}
-            </span>
-          </div>
-          {/* Domain-Beschaffung & Einrichtung */}
-          <div
-            className="rounded-lg px-3 py-2.5"
-            style={{ background: "rgb(var(--blue-400-rgb) / 0.05)", border: "1px solid rgb(var(--blue-400-rgb) / 0.1)" }}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <span className="text-ink-200 text-[12px]">{t.newDomain}</span>
-              <div className="text-right shrink-0">
-                <p className="text-[12px] font-semibold text-blue-400">{t.perMonth}</p>
-                <p className="text-[11px] font-medium mt-0.5 text-blue-400">{t.domainFees}</p>
-                <p className="text-[11px] font-medium mt-0.5 text-blue-400">{t.setupFee}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h3 className="text-white text-[17px] xl:text-[19px] 2xl:text-[21px] font-medium">{t.title}</h3>
       </div>
+      <p className="text-ink-300 text-[13px] 2xl:text-[14px] leading-relaxed mb-5">
+        {t.body}
+      </p>
+      <ul className="space-y-1.5">
+        {t.items.map((item) => (
+          <CheckItem key={item} className="text-ink-300 text-[12px] xl:text-[13px]">
+            {item}
+          </CheckItem>
+        ))}
+      </ul>
     </Card>
   );
 }
 
 // ─── Wartung-Karte ─────────────────────────────────────────────────────────────
-const EN_TIP_UPDATE =
-  "We'll update or tweak text, images or small bits of content on your website whenever you ask.";
-const EN_TIP_ADDITION =
-  "We add a brand-new section or element to your website – like a new subpage, a new form or a gallery.";
-
-type WartungTier = {
-  name: string;
-  price: string;
-  features: { label: React.ReactNode }[];
-};
-
-const wartungTiers: { de: WartungTier[]; en: WartungTier[] } = {
-  de: [
-  {
-    name: "Basis",
-    price: "15 €/Monat",
-    features: [
-      { label: "Überwachung" },
-      { label: "Meldung von Problemen" },
-      { label: "Beratung bei Problemen" },
-      { label: "Sicherheits- & Datenschutzupdates" },
-      { label: "Technische Instandhaltung" },
-      { label: "WCAG-Konformitätsinstandhaltung" },
-    ],
-  },
-  {
-    name: "Erweitert",
-    price: "50 €/Monat",
-    features: [
-      { label: "Alles aus Basis" },
-      {
-        label: (
-          <>
-            2 Inhaltsanpassungen<InfoTooltip text="Texte, Bilder oder kleine Inhalte auf deiner Webseite werden auf Wunsch aktualisiert oder angepasst." /> pro Monat
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    name: "Erweitert+",
-    price: "200 €/Monat",
-    features: [
-      { label: "Alles aus Basis" },
-      {
-        label: (
-          <>
-            4 Inhaltsanpassungen<InfoTooltip text="Texte, Bilder oder kleine Inhalte auf deiner Webseite werden auf Wunsch aktualisiert oder angepasst." /> pro Monat
-          </>
-        ),
-      },
-      {
-        label: (
-          <>
-            1 Inhaltserweiterung<InfoTooltip text="Eine komplett neue Sektion oder ein neues Element wird deiner Webseite hinzugefügt – z. B. eine neue Unterseite, ein neues Formular oder ein Galerie-Bereich." /> pro Monat
-          </>
-        ),
-      },
-    ],
-  },
-  ],
-  en: [
-  {
-    name: "Basic",
-    price: "€15/month",
-    features: [
-      { label: "Monitoring" },
-      { label: "Alerts when something's wrong" },
-      { label: "Advice when problems come up" },
-      { label: "Security & privacy updates" },
-      { label: "Technical upkeep" },
-      { label: "Ongoing WCAG compliance" },
-    ],
-  },
-  {
-    name: "Extended",
-    price: "€50/month",
-    features: [
-      { label: "Everything in Basic" },
-      {
-        label: (
-          <>
-            2 content updates<InfoTooltip text={EN_TIP_UPDATE} /> per month
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    name: "Extended+",
-    price: "€200/month",
-    features: [
-      { label: "Everything in Basic" },
-      {
-        label: (
-          <>
-            4 content updates<InfoTooltip text={EN_TIP_UPDATE} /> per month
-          </>
-        ),
-      },
-      {
-        label: (
-          <>
-            1 content addition<InfoTooltip text={EN_TIP_ADDITION} /> per month
-          </>
-        ),
-      },
-    ],
-  },
-  ],
-};
-
-const wartungCmsTiers: { de: WartungTier[]; en: WartungTier[] } = {
-  de: [
-  {
-    name: "Basis CMS",
-    price: "25 €/Monat",
-    features: [
-      { label: "Auf dich zugeschnittenes CMS" },
-      { label: "CMS-Instandhaltung" },
-      { label: "Sicherheits- & Datenschutzupdates" },
-      { label: "Überwachung" },
-      { label: "Meldung von Problemen" },
-      { label: "Beratung bei Problemen" },
-      { label: "Technische Instandhaltung" },
-    ],
-  },
-  {
-    name: "Erweitert CMS",
-    price: "135 €/Monat",
-    features: [
-      { label: "Alles aus Basis CMS" },
-      {
-        label: (
-          <>
-            1 Inhaltserweiterung<InfoTooltip text="Eine komplett neue Sektion oder ein neues Element wird deiner Webseite hinzugefügt – z. B. eine neue Unterseite, ein neues Formular oder ein Galerie-Bereich." /> pro Monat
-          </>
-        ),
-      },
-    ],
-  },
-  ],
-  en: [
-  {
-    name: "Basic CMS",
-    price: "€25/month",
-    features: [
-      { label: "A CMS built around you" },
-      { label: "CMS upkeep" },
-      { label: "Security & privacy updates" },
-      { label: "Monitoring" },
-      { label: "Alerts when something's wrong" },
-      { label: "Advice when problems come up" },
-      { label: "Technical upkeep" },
-    ],
-  },
-  {
-    name: "Extended CMS",
-    price: "€135/month",
-    features: [
-      { label: "Everything in Basic CMS" },
-      {
-        label: (
-          <>
-            1 content addition<InfoTooltip text={EN_TIP_ADDITION} /> per month
-          </>
-        ),
-      },
-    ],
-  },
-  ],
+// Keine festen Pakete: Die Karte zeigt das Leistungsspektrum, das Paket wird
+// pro Kunde zusammengestellt (mit oder ohne CMS).
+type WartungGroup = {
+  title: string;
+  items: { label: string; tip?: string }[];
 };
 
 const WARTUNG_COPY = {
   de: {
     title: "Wartung",
-    body: "Damit deine Webseite dauerhaft sicher und aktuell bleibt. Wähle klassische Wartung oder die CMS-Option, bei der du Inhalte selbst bearbeitest.",
-    tabStandard: "Standard",
-    tipStandard: "Wir kümmern uns um alle Änderungen für dich – du schickst uns, was aktualisiert werden soll, und wir setzen es um.",
-    tabCms: "Mit CMS",
-    tipCms: "Mit CMS kannst du Texte, Bilder und Inhalte selbst bearbeiten – ohne Programmierkenntnisse. Der Preis beinhaltet Hosting, CMS-Updates und technische Wartung.",
+    body: "Damit deine Webseite dauerhaft sicher und aktuell bleibt. Ob mit oder ohne CMS: Wir stellen dein Wartungspaket individuell zusammen – aus den Leistungen, die deine Seite wirklich braucht.",
+    groups: [
+      {
+        title: "Technik & Sicherheit",
+        items: [
+          { label: "Überwachung deiner Webseite" },
+          { label: "Meldung und Beratung bei Problemen" },
+          { label: "Sicherheits- & Datenschutzupdates" },
+          { label: "Technische Instandhaltung" },
+          { label: "Barrierefreiheit (WCAG) erhalten" },
+        ],
+      },
+      {
+        title: "Inhalte",
+        items: [
+          {
+            label: "Inhaltsanpassungen",
+            tip: "Texte, Bilder oder kleine Inhalte auf deiner Webseite werden auf Wunsch aktualisiert oder angepasst.",
+          },
+          {
+            label: "Inhaltserweiterungen",
+            tip: "Eine komplett neue Sektion oder ein neues Element wird deiner Webseite hinzugefügt – z. B. eine neue Unterseite, ein neues Formular oder ein Galerie-Bereich.",
+          },
+        ],
+      },
+    ] as WartungGroup[],
+    note: "Was dein Paket umfasst und wie oft wir Inhalte für dich pflegen, legen wir gemeinsam fest.",
+    cta: "Wartung anfragen",
   },
   en: {
     title: "Maintenance",
-    body: "Keeps your website secure and up to date for the long haul. Choose classic maintenance or the CMS option, where you edit content yourself.",
-    tabStandard: "Standard",
-    tipStandard: "We handle every change for you – just send us what needs updating and we'll take care of it.",
-    tabCms: "With CMS",
-    tipCms: "With a CMS, you can edit text, images and content yourself – no coding skills needed. The price includes hosting, CMS updates and technical maintenance.",
+    body: "Keeps your website secure and up to date for the long haul. With or without a CMS, we put together a maintenance plan around you – made up of the services your site actually needs.",
+    groups: [
+      {
+        title: "Tech & security",
+        items: [
+          { label: "Monitoring your website" },
+          { label: "Alerts and advice when problems come up" },
+          { label: "Security & privacy updates" },
+          { label: "Technical upkeep" },
+          { label: "Ongoing accessibility (WCAG)" },
+        ],
+      },
+      {
+        title: "Content",
+        items: [
+          {
+            label: "Content updates",
+            tip: "We'll update or tweak text, images or small bits of content on your website whenever you ask.",
+          },
+          {
+            label: "Content additions",
+            tip: "We add a brand-new section or element to your website – like a new subpage, a new form or a gallery.",
+          },
+        ],
+      },
+    ] as WartungGroup[],
+    note: "We'll agree together on what your plan covers and how often we update your content.",
+    cta: "Ask about maintenance",
   },
 };
 
-
-function WartungTabBtn({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="relative flex-1 rounded-lg px-3 py-2 text-[12px] font-medium tracking-wide cursor-pointer transition-colors duration-200 inline-flex items-center justify-center gap-1"
-      style={{ color: active ? "#fff" : "var(--ink-400)" }}
-    >
-      {active && (
-        <motion.div
-          layoutId="wartung-tab-pill"
-          className="absolute inset-0 rounded-lg"
-          style={{ background: "var(--gradient-cta)" }}
-          transition={{ type: "spring", stiffness: 400, damping: 35 }}
-        />
-      )}
-      <span className="relative z-10 inline-flex items-center gap-1">{children}</span>
-    </button>
-  );
-}
-
-function WartungCard() {
+function WartungCard({ contactTo }: { contactTo: string }) {
   const t = useCopy(WARTUNG_COPY);
-  const tiers = useCopy(wartungTiers);
-  const cmsTiers = useCopy(wartungCmsTiers);
-  const [tab, setTab] = useState<"ohneCMS" | "mitCMS">("ohneCMS");
-
-  function switchTab(next: "ohneCMS" | "mitCMS") {
-    if (next === tab) return;
-    setTab(next);
-  }
 
   return (
     <Card>
-      <div className="flex items-center gap-2 mb-5">
+      <div className="flex items-center gap-2 mb-3">
         <div
           className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
           style={{ background: "rgb(var(--blue-400-rgb) / 0.1)", border: "1px solid rgb(var(--blue-400-rgb) / 0.18)" }}
@@ -644,82 +471,36 @@ function WartungCard() {
         </div>
         <h3 className="text-white text-[17px] xl:text-[19px] 2xl:text-[21px] font-medium">{t.title}</h3>
       </div>
-      <p className="text-ink-300 text-[13px] 2xl:text-[14px] leading-relaxed mb-4">
+      <p className="text-ink-300 text-[13px] 2xl:text-[14px] leading-relaxed mb-6">
         {t.body}
       </p>
 
-      {/* Toggle — identisch mit Kontakt-Form */}
-      <div
-        className="flex mb-5 p-1 rounded-xl gap-1"
-        style={{
-          background: "rgb(var(--ink-950-rgb) / 0.7)",
-          border: "1px solid rgb(var(--blue-400-rgb) / 0.12)",
-        }}
-      >
-        <WartungTabBtn active={tab === "ohneCMS"} onClick={() => switchTab("ohneCMS")}>
-          {t.tabStandard}
-          <InfoTooltip
-            text={t.tipStandard}
-            onGradient={tab === "ohneCMS"}
-          />
-        </WartungTabBtn>
-        <WartungTabBtn active={tab === "mitCMS"} onClick={() => switchTab("mitCMS")}>
-          {t.tabCms}
-          <InfoTooltip
-            text={t.tipCms}
-            onGradient={tab === "mitCMS"}
-          />
-        </WartungTabBtn>
+      {/* Leistungsspektrum in zwei Gruppen */}
+      <div className="divide-y" style={{ borderColor: "rgb(var(--blue-400-rgb) / 0.07)" }}>
+        {t.groups.map((group) => (
+          <div key={group.title} className="py-4 first:pt-0 last:pb-0">
+            <h4 className="mb-2.5 text-[15px] xl:text-[16px] font-semibold text-white">{group.title}</h4>
+            <ul className="space-y-1.5">
+              {group.items.map((item) => (
+                <CheckItem key={item.label} className="text-ink-300 text-[12px] xl:text-[13px]">
+                  {item.label}
+                  {item.tip && <>{"\u00A0"}<InfoTooltip text={item.tip} /></>}
+                </CheckItem>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {/* Tier panels — beide immer gerendert, übereinander gestapelt via CSS Grid */}
-      <div className="overflow-hidden" style={{ display: "grid" }}>
-        <motion.div
-          style={{ gridRow: 1, gridColumn: 1, pointerEvents: tab === "ohneCMS" ? "auto" : "none" }}
-          animate={{ opacity: tab === "ohneCMS" ? 1 : 0, x: tab === "ohneCMS" ? 0 : -32 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="space-y-0 divide-y" style={{ borderColor: "rgb(var(--blue-400-rgb) / 0.07)" }}>
-            {tiers.map((tier) => (
-              <div key={tier.name} className="py-4 first:pt-0 last:pb-0">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[15px] xl:text-[16px] font-semibold text-white">{tier.name}</span>
-                  <span className="text-[13px] font-semibold text-blue-400">{tier.price}</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {tier.features.map((f, idx) => (
-                    <CheckItem key={idx} className="text-ink-300 text-[12px] xl:text-[13px]">
-                      {f.label}
-                    </CheckItem>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-        <motion.div
-          style={{ gridRow: 1, gridColumn: 1, pointerEvents: tab === "mitCMS" ? "auto" : "none" }}
-          animate={{ opacity: tab === "mitCMS" ? 1 : 0, x: tab === "mitCMS" ? 0 : 32 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="space-y-0 divide-y" style={{ borderColor: "rgb(var(--blue-400-rgb) / 0.07)" }}>
-            {cmsTiers.map((tier) => (
-              <div key={tier.name} className="py-4 first:pt-0 last:pb-0">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[15px] xl:text-[16px] font-semibold text-white">{tier.name}</span>
-                  <span className="text-[13px] font-semibold text-blue-400">{tier.price}</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {tier.features.map((f, idx) => (
-                    <CheckItem key={idx} className="text-ink-300 text-[12px] xl:text-[13px]">
-                      {f.label}
-                    </CheckItem>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </motion.div>
+      {/* Individuell statt Paketstufen */}
+      <div
+        className="mt-5 pt-5 flex flex-col gap-3"
+        style={{ borderTop: "1px solid rgb(var(--blue-400-rgb) / 0.1)" }}
+      >
+        <p className="text-ink-300 text-[13px] xl:text-[14px] leading-relaxed">{t.note}</p>
+        <div>
+          <TertiaryButton to={contactTo}>{t.cta}</TertiaryButton>
+        </div>
       </div>
     </Card>
   );
@@ -943,16 +724,14 @@ function KonzeptSection() {
 // ─── Preise Section ─────────────────────────────────────────────────────────────
 const PREISE_COPY = {
   de: {
-    titleA: "Transparent.",
-    titleB: "Fair.",
-    titleC: "Klar.",
-    body: "Kein verstecktes Kleingedrucktes – du weißt von Anfang an, was du bekommst und was es kostet.",
+    titleA: "Dein Angebot.",
+    titleB: "Maßgeschneidert.",
+    body: "Jede Webseite braucht etwas anderes. Deshalb stellen wir Webseite, Hosting und Wartung so zusammen, wie es zu dir passt – und du siehst vorab im Angebot, was es kostet.",
   },
   en: {
-    titleA: "Transparent.",
-    titleB: "Fair.",
-    titleC: "Clear.",
-    body: "No hidden fine print – you know from day one what you're getting and what it costs.",
+    titleA: "Your quote.",
+    titleB: "Tailor-made.",
+    body: "Every website needs something different. That's why we put together your website, hosting and maintenance in the way that suits you – and you'll see what it costs upfront in your quote.",
   },
 };
 
@@ -967,8 +746,7 @@ function PreiseSection({ contactTo }: { contactTo: string }) {
             className="text-blue-400"
           >
             {t.titleB}
-          </span>{" "}
-          {t.titleC}
+          </span>
         </h2>
         <p className="text-ink-300 text-[15px] xl:text-[16px] 2xl:text-[17px] leading-relaxed max-w-xl 2xl:max-w-2xl">
           {t.body}
@@ -987,7 +765,7 @@ function PreiseSection({ contactTo }: { contactTo: string }) {
             <HostingCard />
           </FadeIn>
           <FadeIn delay={0.16}>
-            <WartungCard />
+            <WartungCard contactTo={contactTo} />
           </FadeIn>
         </div>
       </div>
