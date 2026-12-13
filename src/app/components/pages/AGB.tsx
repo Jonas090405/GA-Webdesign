@@ -388,12 +388,42 @@ export function AGB() {
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               <strong className="text-ink-100">Inhaltserweiterungen</strong> sind Leistungen, die die
               Entwicklung neuer Elemente mit zusätzlichen Inhalten erfordern, insbesondere neue Sektionen,
-              Unterseiten oder vergleichbare Inhaltserweiterungen.
+              Unterseiten oder vergleichbare Inhaltserweiterungen. Eine Inhaltserweiterung aus einem monatlichen
+              Kontingent umfasst einen Arbeitsaufwand von bis zu 8 Stunden. Angerechnet wird die tatsächliche
+              Arbeitszeit aller an der Umsetzung beteiligten Personen, einschließlich Konzeption, Umsetzung,
+              Abstimmung und Test, im Takt von 15 Minuten. Nicht ausgeschöpfte Stunden einer Inhaltserweiterung
+              verfallen mit ihrem Abschluss und können nicht auf andere Inhaltserweiterungen oder
+              Inhaltsanpassungen übertragen werden.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
-              Ist ein monatliches Kontingent an Anpassungen oder Erweiterungen vereinbart, verfallen nicht
-              genutzte Anpassungen oder Erweiterungen jeweils zum Monatsende. Eine Übertragung in Folgemonate
-              findet nicht statt.
+              <strong className="text-ink-100">Mehraufwand.</strong> Ist absehbar, dass eine Inhaltserweiterung
+              mehr als 8 Stunden erfordert, teilt die G&amp;A Webdesign GbR dies dem Auftraggeber vor Beginn oder,
+              sobald es während der Umsetzung erkennbar wird, unter Angabe des geschätzten Mehraufwands in
+              Textform mit. Stunden über 8 Stunden hinaus werden nur nach Freigabe durch den Auftraggeber in
+              Textform erbracht und nach tatsächlichem Zeitaufwand gemäß dem im Angebot vereinbarten Stundensatz
+              zusätzlich berechnet; die Abrechnung erfolgt nach Abschnitt 13 mit der nächsten Monatsrechnung.
+              Ohne Freigabe wird die Inhaltserweiterung im Rahmen der 8 Stunden umgesetzt, soweit dies sinnvoll
+              möglich ist, oder in Abstimmung mit dem Auftraggeber im Umfang angepasst.
+            </p>
+            <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
+              <strong className="text-ink-100">Monatliches Kontingent.</strong> Ist ein monatliches Kontingent an
+              Inhaltsanpassungen oder Inhaltserweiterungen vereinbart, gilt eine Anpassung oder Erweiterung mit
+              der Beauftragung in Textform als in Anspruch genommen. Sie wird dem Kalendermonat zugeordnet, in dem
+              der Auftrag eingeht, auch wenn die Umsetzung erst im Folgemonat beginnt oder endet. Eine in Anspruch
+              genommene Anpassung oder Erweiterung lebt nicht wieder auf, auch wenn ihr Umfang geringer ausfällt.
+              Nicht in Anspruch genommene Anpassungen oder Erweiterungen verfallen zum Ende des jeweiligen
+              Kalendermonats; eine Übertragung in Folgemonate findet nicht statt.
+            </p>
+            <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
+              <strong className="text-ink-100">Fortführung über das Monatsende.</strong> Reichen die 8 Stunden
+              einer Inhaltserweiterung nicht aus und erstreckt sich ihre Umsetzung über das Monatsende hinaus, kann
+              der Auftraggeber in Textform bestimmen, dass die Inhaltserweiterung des Folgemonats für die
+              Fortführung eingesetzt wird. Ab Beginn des Folgemonats werden dann über die ersten 8 Stunden hinaus
+              bis zu weitere 8 Stunden ohne zusätzliche Berechnung erbracht, und die Inhaltserweiterung des
+              Folgemonats gilt als in Anspruch genommen. Stunden, die vor Beginn des Folgemonats über die ersten
+              8 Stunden hinaus erbracht wurden, sowie Stunden über die weiteren 8 Stunden hinaus sind Mehraufwand
+              im Sinne des vorstehenden Absatzes. Bestimmt der Auftraggeber nichts, steht ihm die
+              Inhaltserweiterung des Folgemonats für eine neue Inhaltserweiterung zur Verfügung.
             </p>
             <p className="text-ink-200 text-[14px] leading-relaxed mt-3">
               Innerhalb der Geschäftszeiten Montag bis Freitag von 10:30 Uhr bis 18:00 Uhr reagiert die G&amp;A
